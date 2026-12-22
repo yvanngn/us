@@ -9,8 +9,8 @@ function say(who,text){if(!skipAll)SFX.voix(who);queued=null;lastSay={who:argume
   function done(){clearInterval(tick);clearTimeout(tm);speech=null;placeSpeech();skipFn=null;setTimeout(res,150)}})}
 const echap=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let lastSp='';
-const NOMS={yvan:'Yvan',bogdan:'Bogdan',celine:'Céline',fille:'La fille de Céline',narr:''};
-const COUL={yvan:'#ff9dbb',bogdan:'#8fc4ff',celine:'#ffe9c4',fille:'#a6e0d2',narr:'#ffd36a'};
+const NOMS={yvan:'Yvan',bogdan:'Bogdan',celine:'La dame à la tresse',lea:'La jeune femme',ouvreuse:'L’ouvreuse',narr:''};
+const COUL={yvan:'#ff9dbb',bogdan:'#8fc4ff',celine:'#ffe9c4',lea:'#a6e0d2',ouvreuse:'#ffc98a',narr:'#ffd36a'};
 /* Dialogue à choix multiples : choose([[texte,valeur],...]) → valeur. V2 : liste en bas ; V1 : même liste, style classique */
 const choixEl=$('choix');choixEl.addEventListener('pointerdown',e=>e.stopPropagation());choixEl.addEventListener('click',e=>e.stopPropagation());
 function choose(opts){speech=null;placeSpeech();if(typeof TEST_CHOIX!=='undefined'&&TEST_CHOIX.length){const v=TEST_CHOIX.shift();return Promise.resolve(v===undefined?opts[0][1]:v)}
@@ -55,7 +55,7 @@ stage.addEventListener('contextmenu',e=>{e.preventDefault();onRight(e)});
 function onRight(e){if(skipFn){skipFn();return}if(busy||mode!=='play')return;const [px,py]=toScene(e);const h=hitSpot(px,py);if(!h)return;
   ouvrirRoue(h,e.clientX,e.clientY)}
 /* Roue des actions V2 (comme Low Kanta) : clic gauche = action évidente, clic droit (ou appui long) = roue, toutes les actions sur toute cible */
-const PERSOS=['bogdan','celine','fille'];
+const PERSOS=['bogdan','celine','lea','ouvreuse'];
 const ROUE=[['ouvrir','🚪','Ouvrir'],['examiner','👁️','Examiner'],['prendre','✋','Prendre'],['utiliser','⚙️','Utiliser'],['parler','💬','Parler']];
 const ROUE_OBJ=ROUE,ROUE_PERSO=ROUE; // tuto
 const roueEl=$('roue');let roueFermee=0;

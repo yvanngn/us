@@ -18,6 +18,7 @@ async def main():
       await pg.wait_for_timeout(500);await cap('0menu');await pg.click('#mNew');await pg.wait_for_timeout(2400);await cap('1titre')
       await pg.click('#skipBtn');await pg.wait_for_function("mode==='play'&&P.walk",timeout=9000);await pg.wait_for_timeout(500);await cap('2marche');await libre();v(nom+' : Yvan et Bogdan sont dans l’allée',await pg.evaluate("P.x===262&&B.x>P.x"));await cap('3arrivee')
       v(nom+' : 8 images de marche différentes',await pg.evaluate("(()=>{for(let i=0;i<8;i++)drawProfil('yvan',100,140,i,1);return new Set([...Array(8).keys()].map(i=>SPRITES['yvan_p'+i].toDataURL())).size>=6})()"))
+      await clic(216,110);await pg.wait_for_function("speech&&speech.text.startsWith('Et voici')",timeout=25000);await cap('3ouvreuse');await libre();v(nom+' : l’ouvreuse place et donne le fascicule',await pg.evaluate("S.f.tOuvreuse&&S.inv.includes('fascicule')"))
       await clic(160,126);await pg.wait_for_function("S.room==='places'",timeout=15000);await pg.wait_for_function("speech&&speech.who==='bogdan'&&speech.n>9");await pg.wait_for_timeout(450);await cap('4dialogue');await libre();v(nom+' : installés, tâche cochée',await pg.evaluate("S.f.tPlace"));await cap('5places')
       await clic(182,45);await pg.wait_for_selector('#choix button');await cap('6choix');await pg.click('#choix button');await libre();v(nom+' : Bogdan répond',await pg.evaluate("lastSay.who==='bogdan'"))
       await clic(94,95);await libre();v(nom+' : Céline sourit',await pg.evaluate("lastSay.text.includes('sourit')"))

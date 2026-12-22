@@ -1,9 +1,10 @@
 /* Personnages : fiches d'apparence, marche de profil (8 images), dos assis, bustes de face */
 const FICHES={
  yvan:{peau:'#e2ad84',ch:'#35302f',gris:'#a7a2a0',coif:'ebouriffe',yeux:'#3a2418',haut:'#5c2038',tee:'#ece9e4',style:'sweat',bas:'#2b3040',chauss:'#e6e2da',barbe:.16,chaine:1},
- bogdan:{peau:'#efc19c',ch:'#6b4a2c',coif:'court',yeux:'#4d6f8c',haut:'#28405e',tee:'#dfe3e8',style:'col',bas:'#3a3632',chauss:'#33241a',barbe:.28}, // apparence provisoire : pas de photo
+ bogdan:{peau:'#efc19c',ch:'#3b281d',coif:'court',lunettes:1,yeux:'#4a3222',haut:'#28405e',tee:'#dfe3e8',style:'col',bas:'#3a3632',chauss:'#33241a',barbe:.28},
  celine:{peau:'#f0c2a4',ch:'#2e1e1a',coif:'tresse',yeux:'#6f7f68',haut:'#efeae2',style:'v',sourire:1,taches:1,chaine:1,cils:1,levres:'#c8686c'},
- fille:{peau:'#f1c6a8',ch:'#5a3626',coif:'long',yeux:'#6a4a34',haut:'#6f8f8a',style:'rond',cils:1,levres:'#c4706e',jeune:1},
+ lea:{peau:'#f3c9ac',ch:'#3a2620',coif:'long',yeux:'#6f7f68',haut:'#6f8f8a',style:'rond',cils:1,sourire:1,taches:1,levres:'#cc6c70',jeune:1}, // 23 ans, sa mère en plus jeune et plus fine
+ ouvreuse:{peau:'#efc79c',ch:'#17131a',coif:'chignon',yeux:'#241812',haut:'#25222c',tee:'#f2eee8',style:'uniforme',bas:'#25222c',chauss:'#120e14',levres:'#b8404c'},
  s1:{peau:'#e9bd9c',ch:'#c9c4bc',coif:'carre',yeux:'#567',haut:'#2a2430',style:'rond',cils:1},
  s2:{peau:'#8a5a3c',ch:'#1c1412',coif:'court',yeux:'#2a1810',haut:'#7a6a3c',style:'col'},
  s3:{peau:'#efc8a8',ch:'#b98a4a',coif:'long',yeux:'#486',haut:'#6a2a4a',style:'rond',cils:1},
@@ -26,7 +27,10 @@ function profil(p,f){const ph=f/MARCHE_N*Math.PI*2,marche=f>=0,o=k=>mixe(k,.8);
   rh(3,T-1.5,1.5,1.5,'#fff');rh(3.5,T-1.5,1,1.5,p.yeux);rh(2.5,T-3.5,3,.5,p.ch);
   if(p.barbe){ctx.globalAlpha=p.barbe*1.6;rh(0,T+3,5,3.5,p.ch);ctx.globalAlpha=1}
   ovale2(-2.5,T-2.5,4.5,5.5,p.ch);rh(-6.5,T-2,3.5,5,p.ch);rh(-2,T-7.5,6.5,3,p.ch);rh(-1.5,T-.5,2,2.5,mixe(p.peau,.88));
-  rh(-3,T-7,4,.5,mixe(p.ch,1.3));if(p.coif==='ebouriffe'){rh(3,T-6,3,1.5,p.ch);rh(-7,T-5,1.5,1.5,p.ch);rh(-3,T-8.5,2,1,p.ch);for(let i=0;i<16;i++)rh(d2(-6+rnd(i)*8.5),d2(T-7.5+rnd(i+40)*(rnd(i)>.55?2.5:7)),.5,1.5,p.gris)}}
+  rh(-3,T-7,4,.5,mixe(p.ch,1.3));if(p.lunettes){rh(-1,T-2,3,.5,'#1c1a20');rh(2,T-3,3.5,.5,'#1c1a20');rh(2,T+.5,3.5,.5,'#1c1a20');rh(2,T-3,.5,4,'#1c1a20');rh(5,T-3,.5,4,'#1c1a20')}
+  if(p.coif==='chignon'){ovale2(-7.5,T-3.5,2.8,2.8,p.ch);ovale2(-8,T-4.5,1,.8,reflet(p.ch));rh(3,T-6,2.5,1.5,p.ch);rh(4,T+3.5,2,1,p.levres);rh(2.5,T-2,2.5,.5,'#17131a')}
+  if(p.style==='uniforme'){rh(-1,hy-18,5.5,2.5,'#b8202c');rh(3,hy-16,1.5,5,'#d83a44');rh(1.5,hy-11,2.5,1,'#e0b850')}
+  if(p.coif==='ebouriffe'){rh(3,T-6,3,1.5,p.ch);rh(-7,T-5,1.5,1.5,p.ch);rh(-3,T-8.5,2,1,p.ch);for(let i=0;i<16;i++)rh(d2(-6+rnd(i)*8.5),d2(T-7.5+rnd(i+40)*(rnd(i)>.55?2.5:7)),.5,1.5,p.gris)}}
 function drawProfil(id,x,y,f,face){ombre(x,y,10);sprite(id+'_p'+f,14,62,28,64,()=>profil(FICHES[id],f),x,y,face<0)}
 /* ---- de dos, assis : tête centrée en (0,0) ; k = taille (1 petit, 3 premier plan) ---- */
 function dos(p,k){const e=(a,b,c,d,col)=>ovale2(d2(a*k),d2(b*k),d2(c*k),d2(d*k),col),ch=p.ch,cl=reflet(ch),so=mixe(ch,.72);
@@ -41,7 +45,7 @@ function dos(p,k){const e=(a,b,c,d,col)=>ovale2(d2(a*k),d2(b*k),d2(c*k),d2(d*k),
   if(p.coif==='ebouriffe'){e(-4,-5.2,1.3,1.3,ch);e(3,-6,1.6,1.2,ch);e(5,-3,1.2,1.4,ch)}}
 function drawDos(id,x,y,k=1){sprite(id+'_d'+k,Math.ceil(12*k),Math.ceil(9*k),Math.ceil(24*k),Math.ceil(35*k),()=>dos(FICHES[id],k),x,y)}
 /* ---- buste de face : tête centrée en (0,0) ---- */
-function buste(p,o){p={tee:'#d8d2c8',...p};const S0=mixe(p.peau,.82),S1=mixe(p.peau,1.12),ch=p.ch,cl=reflet(ch),so=mixe(ch,.7),hs=mixe(p.haut,.78),hl=mixe(p.haut,1.12),j=p.jeune?.92:1;
+function buste(p,o){p={tee:'#d8d2c8',...p};const S0=mixe(p.peau,.82),S1=mixe(p.peau,1.12),ch=p.ch,cl=reflet(ch),so=mixe(ch,.7),hs=mixe(p.haut,.78),hl=mixe(p.haut,1.12),j=p.jeune?.87:1;
   // cheveux derrière
   if(p.coif==='long'){ovale2(0,2,14*j,16,so);rh(-14*j,2,28*j,30,so);for(let i=0;i<30;i++)rh(d2((-13+rnd(i)*26)*j),2,.5,28+rnd(i+5)*4,i%3?ch:cl)}
   if(p.coif==='carre'){ovale2(0,0,14,15,so);rh(-14,0,28,14,so);for(let i=0;i<22;i++)rh(d2(-13.5+rnd(i)*27),0,.5,13,i%3?ch:cl)}
