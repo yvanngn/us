@@ -23,6 +23,10 @@ const TRACKS={ // mélodies originales
 TRACKS.bar={spb:.21,len:64,vol:.5,swing:.05,voices:[
   {kind:'ep',notes:seq("E4:3 G4:1 A4:2 B4:2 D5:4 B4:4 C5:3 A4:1 F#4:2 A4:2 G4:8 E4:3 G4:1 B4:2 D5:2 E5:4 C5:4 B4:3 G4:1 A4:2 F#4:2 G4:8")},
   {kind:'bass',notes:seq("E2:4 G2:4 A2:4 B2:4 C3:4 D3:4 G2:4 D2:4 E2:4 B2:4 C3:4 A2:4 D3:4 D2:4 G2:4 G2:4")}]};
+TRACKS.piece={spb:.3,len:64,vol:.8,voices:[
+  {kind:'horn',notes:seq("D3:4 F3:2 G3:2 A3:6 G3:2 F3:4 D3:4 E3:4 C3:4 D3:4 A3:4 C4:6 Bb3:2 A3:8 G3:4 E3:4 D3:8")},
+  {kind:'bass',notes:seq("D2:4 D2:4 D2:4 D2:4 Bb1:4 Bb1:4 C2:4 C2:4 D2:4 D2:4 F2:4 F2:4 G2:4 G2:4 A2:4 D2:4")},
+  {kind:'harp',notes:seq("D4:1 A3:1 F4:1 A3:1 D4:1 A3:1 F4:1 A3:1 D4:1 A3:1 F4:1 A3:1 D4:1 A3:1 F4:1 A3:1 D4:1 Bb3:1 F4:1 Bb3:1 D4:1 Bb3:1 F4:1 Bb3:1 C4:1 G3:1 E4:1 G3:1 C4:1 G3:1 E4:1 G3:1 D4:1 A3:1 F4:1 A3:1 D4:1 A3:1 F4:1 A3:1 C4:1 A3:1 F4:1 A3:1 C4:1 A3:1 F4:1 A3:1 Bb3:1 G3:1 D4:1 G3:1 Bb3:1 G3:1 D4:1 G3:1 A3:1 E3:1 C#4:1 E3:1 D4:2 A3:2")}]};
 let MUS={name:null,out:null,timer:null,next:0,loop:0};
 function playMusic(name){if(MUS.name===name&&MUS.out)return;stopMusic();if(muted||!name)return;const x=ac();if(!x)return;const tr=TRACKS[name];
   const out=x.createGain();out.gain.value=0;out.gain.linearRampToValueAtTime(.16*tr.vol,x.currentTime+1);out.connect(x.destination);
@@ -31,4 +35,4 @@ function playMusic(name){if(MUS.name===name&&MUS.out)return;stopMusic();if(muted
      tr.voices.forEach(v=>v.notes.forEach(([st,m,du])=>{let tt=base+st*tr.spb;if(tr.swing&&st%2===1)tt+=tr.swing;inst(v.kind,m,tt,du*tr.spb,out)}));MUS.next+=dur}};
   sched();MUS.timer=setInterval(sched,200)}
 function stopMusic(){if(MUS.timer)clearInterval(MUS.timer);if(MUS.out&&AC){const o=MUS.out;o.gain.cancelScheduledValues(AC.currentTime);o.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(()=>o.disconnect(),1500)}MUS={name:null,out:null,timer:null}}
-function roomMusic(){if(mode==='play'){playMusic({bar:'bar',balcon:'nuit'}[S.room]||'foyer');water(S.room!=='balcon')}else playMusic('nuit')}
+function roomMusic(){if(mode==='play'&&S.f.noir){water(false);S.f.spectacle?playMusic('piece'):stopMusic()}else if(mode==='play'){playMusic({bar:'bar',balcon:'nuit'}[S.room]||'foyer');water(S.room!=='balcon')}else playMusic('nuit')}

@@ -5,6 +5,7 @@ const FICHES={
  celine:{peau:'#f0c2a4',ch:'#2e1e1a',coif:'tresse',yeux:'#6f7f68',haut:'#efeae2',style:'v',sourire:1,taches:1,chaine:1,cils:1,levres:'#c8686c'},
  lea:{peau:'#f3c9ac',ch:'#3a2620',coif:'long',yeux:'#6f7f68',haut:'#6f8f8a',style:'rond',cils:1,sourire:1,taches:1,levres:'#cc6c70',jeune:1}, // 23 ans, sa mère en plus jeune et plus fine
  mamie:{peau:'#efcdb4',ch:'#e6e2de',coif:'boucle',yeux:'#56708a',haut:'#7a5a8c',style:'rond',lunettes:1,rides:1,perles:1,levres:'#b8606a',sourire:1},
+ voisin:{peau:'#e8b896',ch:'#6e5038',coif:'court',yeux:'#46607a',haut:'#4a5a34',tee:'#e8e0cc',style:'col',barbe:.4,moustache:1},
  barman:{peau:'#d9a27a',ch:'#241a16',coif:'court',yeux:'#2e1e14',haut:'#f0ebe0',tee:'#f0ebe0',style:'gilet',moustache:1},
  ouvreuse:{peau:'#efc79c',ch:'#17131a',coif:'chignon',yeux:'#241812',haut:'#25222c',tee:'#f2eee8',style:'uniforme',bas:'#25222c',chauss:'#120e14',levres:'#b8404c'},
  s1:{peau:'#e9bd9c',ch:'#c9c4bc',coif:'carre',yeux:'#567',haut:'#2a2430',style:'rond',cils:1},

@@ -57,8 +57,8 @@ function drawArrivee(){salleVivante();garde2();rh(0,111,W,33,'#2a0a0e');
   if(S.f.tOuvreuse&&!assisDos&&mode==='play'&&!busy){ctx.globalAlpha=.35+.3*Math.sin(t/14);[PL_BOGDAN,PL_YVAN].forEach(x=>{rh(x-1.5,116+Math.sin(t/14),3,1,'#ffe08a');rh(x-1,117+Math.sin(t/14),2,1,'#ffe08a');rh(x-.5,118+Math.sin(t/14),1,1,'#ffe08a')});ctx.globalAlpha=1}
   bandes2(0,137,W,7,['#4a1018','#3c0c14','#2c080e']);for(let x=0;x<W;x+=8)rh(x+((x/8)%2?3:0),140,1.5,.5,'#8a5a2c');
   poussiere()}
-const RIDEAU=()=>say('yvan',TX('salle.rideau',"Le rideau est encore baissé."));
-const SURT=()=>say('narr',TX('salle.surtitres',"« Bienvenue au Théâtre du Châtelet ! Bon spectacle ! »"));
+const RIDEAU=()=>S.f.spectacle?say('yvan',TX('vue.piece',"Ça commence. Quel décor !")):say('yvan',TX('salle.rideau',"Le rideau est encore baissé."));
+const SURT=()=>S.f.spectacle?RIDEAU():say('narr',TX('salle.surtitres',"« Bienvenue au Théâtre du Châtelet ! Bon spectacle ! »"));
 const LUSTRE=()=>say('yvan',TX('salle.lustre',"D'ici, on est presque à la hauteur du lustre."));
 ROOMS.arrivee={marche:1,walk:[14,306,139,142],draw:drawArrivee,spots:()=>[
   {id:'lustre',name:'le lustre',r:[136,0,48,36],w:[P.x,140],examiner:LUSTRE},
@@ -82,11 +82,11 @@ async function poserManteau(){SFX.tissu();S.f.manteau=true;await waitSkip(500);a
   await say('bogdan',TX('places.soif1',"Dis, j'ai soif. Tu pourrais aller me chercher une boisson ?"));await say('yvan',TX('places.soif2',"D'accord, j'y vais avant que ça commence."));S.f.soif=true;renderCheck()}
 function attendreBogdan(x){B.tx=x;B.but=true;return new Promise(f=>{const i=setInterval(()=>{if(Math.abs(B.x-x)<1||skipAll){B.x=x;B.but=false;B.walk=false;clearInterval(i);f()}},40)})}
 /* vue depuis nos places : Céline et sa fille juste devant */
-function drawVue(){salleVivante();garde2();rh(0,111,W,33,'#2a0a0e');
+function drawVue(){salleVivante();drawPlateau();garde2();rh(0,111,W,33,'#2a0a0e');
   [[22,'s2'],[64,'s5'],[262,'s3'],[304,'s4']].forEach(([x,id])=>drawDos(id,x,112,1.6));
-  drawDos('lea',124,111,2.2);drawDos('celine',196,109,2.2);for(let x=-14;x<W;x+=72)siege2(x+3,136,66,20);if(S.f.manteau)drawManteau(160,123,1.2);poussiere()}
+  drawDos('lea',124,111,2.2);drawDos('celine',196,109,2.2);for(let x=-14;x<W;x+=72)siege2(x+3,136,66,20);if(S.f.manteau)drawManteau(160,123,1.2);if(noirK<.5)poussiere();noirSalle(.5)}
 ROOMS.vue={walk:[0,320,0,144],draw:drawVue,spots:()=>[
-  {id:'lustre',name:'le lustre',r:[136,0,48,36],w:[0,0],examiner:LUSTRE},{id:'rideau',name:'le rideau',r:[100,37,120,48],w:[0,0],examiner:RIDEAU},{id:'surtitres',name:'les surtitres',r:[143,57,34,11],w:[0,0],examiner:SURT},
+  {id:'lustre',name:'le lustre',r:[136,0,48,36],w:[0,0],examiner:LUSTRE},{id:'rideau',name:S.f.spectacle?'la pièce':'le rideau',r:[100,37,120,48],w:[0,0],examiner:RIDEAU},{id:'surtitres',name:S.f.spectacle?'la pièce':'les surtitres',r:[143,57,34,11],w:[0,0],examiner:SURT},
   {id:'loges',name:'les balcons',r:[0,14,80,62],w:[0,0],examiner:()=>say('yvan',TX('vue.balcons',"Les balcons se remplissent."))},
   {id:'colonne',name:'la colonne',r:[282,54,20,58],w:[0,0],examiner:()=>say('yvan',TX('vue.colonne',"Heureusement qu'on n'est pas assis derrière la colonne."))},
   {id:'lea',name:'la jeune femme',r:[104,94,40,40],w:[0,0],examiner:()=>say('yvan',TX('vue.lea',"La jeune femme, juste devant Bogdan et moi."))},

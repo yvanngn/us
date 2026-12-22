@@ -16,6 +16,8 @@ function peindreCouloir(){
   arche2(146,32,52,80,20,'#c99a45');arche2(148,34,48,78,19,'#3a1c14');for(let i=0;i<11;i++){rh(150+i*1.2,111-i*6,44-i*2.4,1.5,'#e8d8b0');rh(150+i*1.2,112.5-i*6,44-i*2.4,4.5,i%2?'#8a7a58':'#9c8a64');rh(162+i*.7,111-i*6,20-i*1.4,6,'#8e2230')}for(let i=0;i<9;i++)rh(150+i*1.4,84-i*3.6,1,16,'#c99a45');enseigne(150,20,44,'ESCALIER');
   // grande entrée du bar
   arche2(222,22,86,90,30,'#8a5a28');arche2(224,24,82,88,29,'#f0cc78');arche2(227,27,76,85,27,'#5a2c14');ctx.save();ctx.beginPath();ctx.rect(228,36,74,76);ctx.clip();bandes2(228,36,74,76,['#6a3418','#a05a24','#c87c34','#b06a2c','#7a4420']);rh(228,84,74,3,'#e8c470');rh(228,87,74,25,'#5a2c16');for(let i=0;i<9;i++){rh(232+i*8,62,3,9,['#4a8a5a','#c89a3a','#a03a3a','#e8e0c0'][i%4]);rh(233+i*8,59,1,3,'#e8e0c0')}rh(228,71,74,1,'#f0cc78');[246,284].forEach(x=>ovale2(x,46,4,3,'#fff0b0'));ctx.restore();enseigne(246,13,38,'BAR','#7a1a26');
+  // poubelle en laiton
+  ovale2(211,114,8,2,'rgba(0,0,0,.35)');rh(204,95,14,19,'#8a6428');rh(204.5,95,2,19,'#e8c470');rh(209,95,4,19,'#b8863a');rh(215,95,3,19,'#5a3c14');[98,109].forEach(y=>rh(204,y,14,1,'#f0cc78'));ovale2(211,94.5,7.5,2,'#f0cc78');ovale2(211,94.5,6,1.3,'#1a0e08');rh(207,91,4,4,'#e8e4dc');rh(212,92,3,3,'#4a5f8a');rh(209,90.5,2,3,'#c8c0b0');
   // cadres
   [[70,46],[204,46]].forEach(([x,y],i)=>{panneau2(x,y,15,20,'#c99a45','#fff0b0','#6a4218');bandes2(x+2,y+2,11,16,i?['#2a3a5a','#4a5a7a']:['#7a2a2a','#a85a3a']);ovale2(x+7.5,y+9,3,4,'#f0d8a0')})}
 const LC=[[134,58],[212,30],[76,30]];
@@ -24,7 +26,8 @@ ROOMS.couloir={marche:1,walk:[12,308,130,141],draw:drawCouloir,spots:()=>[
   {id:'salle',name:'retourner à nos places',r:[16,16,48,96],w:[40,130],exit:()=>go('places',122,60),ouvrir:()=>go('places',122,60),utiliser:()=>go('places',122,60)},
   {id:'toilettes',name:'les toilettes',r:[84,28,44,84],w:[106,130],exit:()=>say('yvan',TX('couloir.toilettes',"Pas besoin pour l'instant.")),ouvrir:()=>say('yvan',TX('couloir.toilettes',"Pas besoin pour l'instant."))},
   {id:'escalier',name:'l’escalier',r:[146,20,52,92],w:[172,130],exit:()=>say('yvan',TX('couloir.escalier',"Je ne vais pas redescendre, le spectacle va commencer.")),utiliser:()=>say('yvan',TX('couloir.escalier',"Je ne vais pas redescendre, le spectacle va commencer."))},
-  {id:'bar',name:'le bar',r:[222,12,86,100],w:[265,130],exit:()=>go('bar',34,138),utiliser:()=>go('bar',34,138)}]};
+  {id:'poubelle',name:'la poubelle',r:[199,86,23,31],w:[211,130],click:fouillerPoubelle,ouvrir:fouillerPoubelle,prendre:fouillerPoubelle,utiliser:fouillerPoubelle,examiner:()=>say('yvan',TX('poubelle.ex',"Une poubelle en laiton. Même les poubelles sont chics, ici."))},
+  {id:'bar',name:'le bar',r:[223,12,86,100],w:[265,130],exit:()=>go('bar',34,138),utiliser:()=>go('bar',34,138)}]};
 function peindreBar(){
   bandes2(0,0,W,112,['#5a2014','#7a2e1c','#8e3a22','#96422a','#843a24','#6a2c1c']);for(let x=6;x<W;x+=12)for(let y=18;y<84;y+=12)rh(x+((y/12|0)%2)*6,y,1.5,3,'rgba(255,200,110,.16)');
   bandes2(0,0,W,10,['#8a6028','#c99a45','#e8c470']);for(let x=0;x<W;x+=6)rh(x+2,4,3,3,'#fff0b0');rh(0,10,W,1.5,'#5a3214');
