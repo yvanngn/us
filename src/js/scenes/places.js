@@ -1,0 +1,33 @@
+/* Contrechamp : nos places vues de face, Yvan et Bogdan au dernier rang, Céline et sa fille devant */
+function siegeFace(x,y){for(let k=0;k<60;k+=.5){const a=k<9?d2(9-Math.sqrt(81-(9-k)*(9-k))):0;rh(x-23+a,y+k,46-2*a,.5,k<1.5?'#d8ac54':'#5e0e18')}
+  for(let k=2;k<60;k+=.5){const a=k<9?d2(9-Math.sqrt(81-(9-k)*(9-k))):0;rh(x-21+a,y+k,42-2*a,.5,'#8e1a28')}rh(x-20,y+9,1,50,'#c03a48');rh(x+17,y+9,3,50,'#6a101c');for(let i=0;i<3;i++)for(let j=0;j<5;j++)rh(x-13+j*6.5,y+8+i*9,.5,.5,'#4a0a12')}
+function peindrePlaces(){
+  bandes2(0,0,W,144,['#3a0c12','#501218','#64181e','#6e1c20','#64181c','#501216','#3c0c12','#2a080c']);
+  for(let x=0;x<W;x+=8)for(let y=14;y<90;y+=8){const q=(x/8+y/8|0)%2;rh(x+(q?0:4),y,1,3,'rgba(220,150,80,.13)');rh(x-1+(q?0:4),y+1,3,1,'rgba(220,150,80,.13)')}
+  // corniche
+  bandes2(0,0,W,9,['#6a4218','#a87830','#c99a45']);for(let x=0;x<W;x+=5){ovale2(x+2.5,5,1.8,1.8,'#e8c470');rh(x+2,4,.5,.5,'#fff4c0')}rh(0,9,W,1,'#f0d080');rh(0,10,W,2,'#4a2210');
+  // arcades et pilastres
+  [[72,60],[186,62]].forEach(([x,w])=>{arche2(x,16,w,80,24,'#c08a3c');arche2(x+1,17,w-2,80,23,'#6a3c18');arche2(x+3,19,w-6,80,22,'#3a0a10');for(let i=0;i<w-6;i+=4)rh(x+3+i,34,2,60,'#480e16')});
+  [[8,14],[142,34],[258,14]].forEach(([x,w])=>{panneau2(x,14,w,90,'#a4483c','#e08a70','#4a1414');panneau2(x+3,20,w-6,80,'#8c3830','#5a1a1a','#c86a58');panneau2(x-2,12,w+4,5,'#c99a45','#fff0b0','#6a4218')});
+  // porte et panneau sortie
+  panneau2(278,30,34,80,'#2a140c','#6a4426','#120806');bandes2(281,33,28,77,['#6a3a20','#5c3018','#4a2612']);panneau2(284,38,9.5,28,'#5a2e18','#8a5430','#2a1208');panneau2(296.5,38,9.5,28,'#5a2e18','#8a5430','#2a1208');rh(294.5,33,1,77,'#1a0c06');ovale2(292,72,1,1,'#f0cc70');ovale2(298,72,1,1,'#f0cc70');
+  panneau2(284,20,22,8,'#0f7a44','#5ae090','#064022');ctx.fillStyle='#eafff0';ctx.font='bold 6px Georgia';ctx.fillText('SORTIE',285,26.2,20);
+  [40,159,246].forEach(x=>{rh(x-.5,30,1,8,'#c99a45');rh(x-3,37,6,1,'#f0d080');ovale2(x,28,4.5,4.5,'#d8786a');ovale2(x-.5,27.5,3.8,3.8,'#ffb8a4');ovale2(x-1.5,26,1.5,1.5,'#fff4ea')})}
+function drawPlaces(){fond('places',peindrePlaces);ctx.globalCompositeOperation='lighter';[40,159,246].forEach((x,i)=>glow(x,28,34+Math.sin(t/30+i),'rgba(255,130,90,.30)'));glow(295,24,14,'rgba(60,255,140,.12)');ctx.globalCompositeOperation='source-over';
+  const qui=speech?speech.who:'',vers=(moi,x)=>{const c={yvan:122,bogdan:182,celine:94,fille:152}[qui];return qui===moi||!c?((t+x*5)%420<70?(x%2?1:-1):0):Math.sign(c-x)};
+  [18,70,122,182,234,286].forEach(x=>siegeFace(x,30));
+  drawBuste('s4',18,50);drawBuste('s1',70,51,{g:vers('',70)});drawBuste('s2',234,49);drawBuste('s3',286,51);
+  drawBuste('yvan',122,47,{g:vers('yvan',122)});drawBuste('bogdan',182,47,{g:vers('bogdan',182)});
+  ctx.fillStyle='rgba(20,2,8,.25)';ctx.fillRect(0,96,W,48);
+  [40,94,152,210,264].forEach(x=>siegeFace(x,78));
+  drawBuste('s5',40,97);drawBuste('s4',264,97);
+  drawBuste('celine',94,94,{g:vers('celine',94),s:celineTournee});drawBuste('fille',152,96,{g:vers('fille',152)});
+  ctx.globalCompositeOperation='lighter';glow(160,150,150,'rgba(255,170,80,.10)');ctx.globalCompositeOperation='source-over'}
+ROOMS.places={walk:[0,320,0,144],draw:drawPlaces,spots:()=>[
+  {id:'sortie',name:'la sortie',r:[278,18,36,60],w:[0,0],examiner:()=>say('yvan',TX('places.sortie',"On vient juste d'arriver, on ne va pas repartir."))},
+  {id:'yvan',name:'Yvan',r:[108,28,28,60],w:[0,0],examiner:()=>say('yvan',TX('places.yvan',"C'est moi. Bien assis.")),parler:()=>say('yvan',TX('places.yvan2',"Je ne vais pas parler tout seul."))},
+  {id:'bogdan',name:'Bogdan',r:[168,28,30,60],w:[0,0],examiner:()=>say('narr',TX('arrivee.bogdan',"Bogdan, l'ami d'Yvan.")),parler:async()=>{const c=await choose([["Tu vois bien d'ici ?",1],["Ça commence bientôt.",2],["Rien, laisse.",0]]);
+    if(c===1){await say('yvan',TX('places.b1',"Tu vois bien d'ici ?"));return say('bogdan',TX('places.b2',"Très bien. Et toi ?"))}if(c===2){await say('yvan',TX('places.b3',"Ça commence bientôt."));return say('bogdan',TX('places.b4',"Alors on éteint les téléphones."))}}},
+  {id:'fille',name:'la fille de Céline',r:[137,76,30,66],w:[0,0],examiner:()=>say('narr',TX('places.fille',"La fille de Céline, assise à côté de sa mère.")),parler:()=>say('narr',TX('places.fille2',"Elle attend que le rideau se lève."))},
+  {id:'celine',name:'Céline',r:[79,74,30,68],w:[0,0],examiner:()=>say('narr',TX('places.celine',"Céline, une tresse sur l'épaule.")),parler:async()=>{celineTournee=true;SFX.pick();await say('narr',TX('places.celine2',"Céline sourit."));celineTournee=false}},
+  {id:'scene',name:'regarder la scène',r:[0,130,320,14],w:[0,0],exit:()=>go('vue',160,140),examiner:()=>go('vue',160,140),utiliser:()=>go('vue',160,140)}]};
