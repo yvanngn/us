@@ -15,19 +15,26 @@ function peindrePlaces(){
   [40,159,246].forEach(x=>{rh(x-.5,30,1,8,'#c99a45');rh(x-3,37,6,1,'#f0d080');ovale2(x,28,4.5,4.5,'#d8786a');ovale2(x-.5,27.5,3.8,3.8,'#ffb8a4');ovale2(x-1.5,26,1.5,1.5,'#fff4ea')})}
 function drawPlaces(){fond('places',peindrePlaces);ctx.globalCompositeOperation='lighter';[40,159,246].forEach((x,i)=>glow(x,28,34+Math.sin(t/30+i),'rgba(255,130,90,.30)'));glow(295,24,14,'rgba(60,255,140,.12)');ctx.globalCompositeOperation='source-over';
   const qui=speech?speech.who:'',vers=(moi,x)=>{const c={yvan:122,bogdan:182,celine:94,lea:152}[qui];return qui===moi||!c?((t+x*5)%420<70?(x%2?1:-1):0):Math.sign(c-x)};
-  [18,70,122,182,234,286].forEach(x=>siegeFace(x,30));
-  drawBuste('s4',18,50);drawBuste('s1',70,51,{g:vers('',70)});drawBuste('s2',234,49);drawBuste('s3',286,51);
+  [18,70,122,182,234].forEach(x=>siegeFace(x,30));
+  drawBuste('s4',18,50);{const tel=t%780<330||(speech&&speech.who==='mamie'&&false);drawBuste('mamie',70,52,{d:tel,g:tel?0:vers('mamie',70)});if(tel){sprite('tel',8,2,16,18,()=>{ovale2(-5,9,2.5,3,'#dcb498');ovale2(5,9,2.5,3,'#c89c80');rh(-4,0,8,13,'#16161c');rh(-3.5,.5,7,.5,'#4a4a58');ovale2(0,2.5,1,1,'#3a3a48');rh(-5,8,1.5,3,'#efcdb4');rh(3.5,8,1.5,3,'#dcb498')},70,72);ctx.globalCompositeOperation='lighter';glow(70,66,20,'rgba(120,170,255,'+(.30+.04*Math.sin(t/9))+')');ctx.globalCompositeOperation='source-over'}}
+  drawBuste('s2',234,49);
   drawBuste('yvan',122,47,{g:vers('yvan',122)});drawBuste('bogdan',182,47,{g:vers('bogdan',182)});
   ctx.fillStyle='rgba(20,2,8,.25)';ctx.fillRect(0,96,W,48);
   [40,94,152,210,264].forEach(x=>siegeFace(x,78));
+  if(S.f.manteau)drawManteau(123,74);
   drawBuste('s5',40,97);drawBuste('s4',264,97);
   drawBuste('celine',94,94,{g:vers('celine',94),s:celineTournee});drawBuste('lea',152,96,{g:vers('lea',152)});
   ctx.globalCompositeOperation='lighter';glow(160,150,150,'rgba(255,170,80,.10)');ctx.globalCompositeOperation='source-over'}
 ROOMS.places={walk:[0,320,0,144],draw:drawPlaces,spots:()=>[
-  {id:'sortie',name:'la sortie',r:[278,18,36,60],w:[0,0],examiner:()=>say('yvan',TX('places.sortie',"On vient juste d'arriver, on ne va pas repartir."))},
-  {id:'yvan',name:'Yvan',r:[108,28,28,60],w:[0,0],examiner:()=>say('yvan',TX('places.yvan',"C'est moi. Bien assis.")),parler:()=>say('yvan',TX('places.yvan2',"Je ne vais pas parler tout seul."))},
-  {id:'bogdan',name:'Bogdan',r:[168,28,30,60],w:[0,0],examiner:()=>say('narr',TX('arrivee.bogdan',"Bogdan, l'ami d'Yvan.")),parler:async()=>{const c=await choose([["Tu vois bien d'ici ?",1],["Ça commence bientôt.",2],["Rien, laisse.",0]]);
+  {id:'sortie',name:'sortir de la salle',r:[262,18,58,64],w:[0,0],exit:()=>go('couloir',40,132),ouvrir:()=>go('couloir',40,132),utiliser:()=>go('couloir',40,132)},
+  {id:'mamie',name:'la dame âgée',r:[54,34,32,46],w:[0,0],examiner:()=>say('yvan',TX('places.mamie',"Ma voisine. Elle regarde son téléphone de temps en temps.")),parler:async()=>{await say('yvan',TX('places.mamie1',"Bonsoir."));await say('mamie',TX('places.mamie2',"Bonsoir, jeune homme."))}},
+  {id:'yvan',name:'Yvan',r:[108,28,28,38],w:[0,0],examiner:()=>say('yvan',TX('places.yvan',"C'est moi. Bien assis.")),parler:()=>say('yvan',TX('places.yvan2',"Je ne vais pas parler tout seul."))},
+  {id:'manteau',name:'le grand manteau',vis:()=>S.f.manteau,r:[102,70,42,34],w:[0,0],click:fouiller,ouvrir:fouiller,prendre:fouiller,utiliser:fouiller,examiner:()=>say('yvan',S.f.fouille?TX('manteau.vide',"Mon grand manteau. Les poches sont vides."):TX('manteau.ex',"Mon grand manteau. Mes sous sont dans une poche."))},
+  {id:'bogdan',name:'Bogdan',r:[168,28,30,60],w:[0,0],examiner:()=>say('narr',TX('arrivee.bogdan',"Bogdan, l'ami d'Yvan.")),with:{boisson:donnerBoisson},parler:async()=>{if(S.inv.includes('boisson'))return donnerBoisson();const c=await choose([["Tu vois bien d'ici ?",1],["Ça commence bientôt.",2],...(S.f.soif&&!S.f.tBoisson?[["Tu voulais une boisson ?",3]]:[]),["Rien, laisse.",0]]);if(c===3){await say('yvan',TX('places.b5',"Tu voulais une boisson ?"));return say('bogdan',TX('places.b6',"Oui, j'ai soif. Ce que tu veux."))}
     if(c===1){await say('yvan',TX('places.b1',"Tu vois bien d'ici ?"));return say('bogdan',TX('places.b2',"Très bien. Et toi ?"))}if(c===2){await say('yvan',TX('places.b3',"Ça commence bientôt."));return say('bogdan',TX('places.b4',"Alors on éteint les téléphones."))}}},
   {id:'lea',name:'la jeune femme',r:[137,76,30,66],w:[0,0],examiner:()=>say('yvan',TX('places.lea',"Elle ressemble à la dame d'à côté. Sa fille, peut-être.")),parler:()=>say('narr',TX('places.lea2',"Elle attend que le rideau se lève."))},
   {id:'celine',name:'la dame à la tresse',r:[79,74,30,68],w:[0,0],examiner:()=>say('yvan',TX('places.celine',"Une dame brune, une tresse sur l'épaule.")),parler:async()=>{celineTournee=true;SFX.pick();await say('narr',TX('places.celine2',"La dame se retourne et sourit."));celineTournee=false}},
   {id:'scene',name:'regarder la scène',r:[0,130,320,14],w:[0,0],exit:()=>go('vue',160,140),examiner:()=>go('vue',160,140),utiliser:()=>go('vue',160,140)}]};
+async function fouiller(){if(S.f.fouille)return say('yvan',TX('manteau.vide2',"Il n'y a plus rien dans les poches."));
+  SFX.tissu();await waitSkip(600);await say('yvan',TX('manteau.1',"Voyons, dans quelle poche..."));SFX.tissu();await waitSkip(500);SFX.pieces();S.f.fouille=true;addItem('pieces');await say('yvan',TX('manteau.2',"Ah, voilà des pièces !"))}
+async function donnerBoisson(){S.inv=S.inv.filter(x=>x!=='boisson');renderInv();await say('yvan',TX('places.don1',"Tiens, ta boisson."));check('tBoisson');await say('bogdan',TX('places.don2',"Merci ! J'avais vraiment soif."))}

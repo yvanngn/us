@@ -8,5 +8,6 @@ function update(){t++;
 function render(){r(0,0,W,H,'#000');
   if(mode==='menu'||mode==='intro'){drawPlace();ambiance();return}
   const R=ROOMS[S.room];if(!R)return;R.draw();
-  if(S.room==='arrivee'&&!assisDos){const f=(t/5|0)%MARCHE_N,b=()=>drawProfil('bogdan',B.x,B.y-1,B.walk?f:-1,B.face||1),y=()=>drawProfil('yvan',P.x,P.y,P.walk?f:-1,P.face||1);if(O.x>-20)drawProfil('ouvreuse',O.x,O.y,O.walk?f:-1,O.face);b();y()}
+  if(S.room==='arrivee'&&!assisDos){const f=(t/5|0)%MARCHE_N,b=()=>B.walk?drawProfil('bogdan',B.x,B.y-1,f,B.face||1):drawFace('bogdan',B.x,B.y-1),y=()=>P.walk?drawProfil('yvan',P.x,P.y,f,P.face||1):drawFace('yvan',P.x,P.y);if(O.x>-20){O.walk?drawProfil('ouvreuse',O.x,O.y,f,O.face):drawFace('ouvreuse',O.x,O.y)};b();y()}
+  else if(R.marche){if(P.walk)drawProfil('yvan',P.x,P.y,(t/5|0)%MARCHE_N,P.face||1);else drawFace('yvan',P.x,P.y)}
   ambiance()}

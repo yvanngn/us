@@ -1,6 +1,9 @@
 # Carnet : Une soirée au Châtelet (titre provisoire)
 ## Histoire
 Yvan et son ami Bogdan vont voir Les Misérables au Théâtre du Châtelet. Ils sont assis au fond, tout en haut. Céline est assise devant avec sa fille. Au début, on joue Yvan. Une dame asiatique (l'ouvreuse) le place avec Bogdan derrière Céline et Léa, et donne le fascicule. **Yvan et Céline ne se connaissent pas du tout** : le jeu ne donne pas encore les prénoms de Céline et Léa.
+On joue Yvan tout ce chapitre. Avant le spectacle, Yvan pose son grand manteau devant lui. Bogdan a soif : Yvan fouille le manteau (pièces), sort par le couloir, commande au bar, revient. Du bar, on peut sortir sur le balcon et regarder les bâtiments.
+## Énigme
+Boisson : manteau → pièces → barman → boisson → Bogdan. Sans sous, Yvan dit qu'il n'en a pas.
 ## Personnages
 | Qui | Ce qu'on sait |
 |---|---|
@@ -9,11 +12,13 @@ Yvan et son ami Bogdan vont voir Les Misérables au Théâtre du Châtelet. Ils 
 | Céline | photo : brune, tresse sur l'épaule, haut blanc en V |
 | Léa, fille de Céline | 23 ans, sa mère en plus jeune et plus fine |
 | L'ouvreuse | dame asiatique, place les spectateurs et donne le fascicule |
+| Dame âgée | voisine d'Yvan, regarde son téléphone de temps en temps |
+| Barman | apparence provisoire |
+
 ## Questions en suspens
-- ❓ Qui joue-t-on ensuite (« au début on joue Yvan ») ?
-- ❓ Que se passe-t-il une fois assis ?
+- ❓ Que se passe-t-il quand Bogdan a sa boisson ? À quoi sert le fascicule ?
 - ❓ Titre définitif. Dépôt GitHub à créer.
 ## Inventaire
-Chapitre 1 : début = billets (ajout de Claude) ; fin = billets, fascicule (donné par l'ouvreuse, pas encore utilisé).
+Chapitre 1 : début = billets (ajout de Claude) ; en cours = fascicule (ouvreuse), pièces (manteau, dépensées au bar), boisson (donnée à Bogdan) ; fin = billets, fascicule.
 ## Historique
 - 22/12/2026 : création, trois vues (allée, places de face, scène) et ouverture sur la place.

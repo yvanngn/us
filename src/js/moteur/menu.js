@@ -1,5 +1,5 @@
 /* ---------- menu ---------- */
-function mergeState(d){const s=Object.assign(defState(),d);s.f=Object.assign(defF(),d.f||{});if(s.f.tPlace&&!s.f.tOuvreuse){s.f.tOuvreuse=true;if(!s.inv.includes('fascicule'))s.inv.push('fascicule')}return s}
+function mergeState(d){const s=Object.assign(defState(),d);s.f=Object.assign(defF(),d.f||{});if(s.f.tPlace&&!s.f.tOuvreuse){s.f.tOuvreuse=true;if(!s.inv.includes('fascicule'))s.inv.push('fascicule')}if(s.f.tPlace)s.f.manteau=s.f.soif=true;return s}
 function openMenu(){const jeu=mode==='play',sv=loadSave();
   menuBox.innerHTML=`<h1>Une soirée au Châtelet</h1><div class="btns">${jeu?'<button id="mRes">Reprendre</button><button id="mTuto">Comment jouer</button>':''}${!jeu&&sv?'<button id="mCont">Continuer la partie</button>':''}<button id="mNew">Nouvelle partie</button></div><p class="note">Version __VERSION__. La partie est sauvegardée dans ce navigateur.</p>`;
   menuEl.style.display='flex';if($('mRes'))$('mRes').onclick=closeMenu;if($('mTuto'))$('mTuto').onclick=()=>{closeMenu();tuto()};

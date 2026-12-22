@@ -48,7 +48,7 @@ function garde2(){for(let x=0;x<W;x+=40)rh(x+18,92,1,14,'#6a1c1a');[[93,1.5],[98
 function siege2(x,y,w,h){for(let k=0;k<h;k+=.5){const a=k<4?d2(4-Math.sqrt(16-(4-k)*(4-k))):0;rh(x+a,y+k,w-2*a,.5,k<1?'#c8983e':'#7a1420')}
   rh(x+1.5,y+3,w-3,h-3,'#8e1a28');rh(x+1.5,y+3,1,h-3,'#b83040');rh(x+w-3,y+3,1.5,h-3,'#560c16');rh(x+w/2-3,y+5,6,2.5,'#c99a45');rh(x+w/2-2,y+5.5,4,1.5,'#5a3812')}
 /* rangs de l'arrivée : Céline et sa fille au rang de devant, nos deux sièges au dernier rang */
-const RANG1=[[16,'s1'],[52,'s2'],[88,'s3'],[124,'s5'],[160,'lea'],[196,'celine'],[232,'s4'],[268,'s2']],RANG2=[[34,'s4'],[70,'s5'],[250,'s3'],[286,'s1']];
+const RANG1=[[16,'s1'],[52,'s2'],[88,'s3'],[124,'s5'],[160,'lea'],[196,'celine'],[232,'s4'],[268,'s2']],RANG2=[[34,'s4'],[70,'s5'],[214,'mamie'],[250,'s3'],[286,'s1']];
 const PL_BOGDAN=142,PL_YVAN=178;
 function drawArrivee(){salleVivante();garde2();rh(0,111,W,33,'#2a0a0e');
   RANG1.forEach(([x,id],i)=>drawDos(id,x,102+(Math.sin(t/50+i*2)>.7?.5:0)));for(let x=-2;x<W;x+=36)siege2(x+1,110,34,16);
@@ -60,7 +60,7 @@ function drawArrivee(){salleVivante();garde2();rh(0,111,W,33,'#2a0a0e');
 const RIDEAU=()=>say('yvan',TX('salle.rideau',"Le rideau est encore baissé."));
 const SURT=()=>say('narr',TX('salle.surtitres',"« Bienvenue au Théâtre du Châtelet ! Bon spectacle ! »"));
 const LUSTRE=()=>say('yvan',TX('salle.lustre',"D'ici, on est presque à la hauteur du lustre."));
-ROOMS.arrivee={walk:[14,306,139,142],draw:drawArrivee,spots:()=>[
+ROOMS.arrivee={marche:1,walk:[14,306,139,142],draw:drawArrivee,spots:()=>[
   {id:'lustre',name:'le lustre',r:[136,0,48,36],w:[P.x,140],examiner:LUSTRE},
   {id:'rideau',name:'le rideau',r:[100,37,120,48],w:[P.x,140],examiner:RIDEAU},
   {id:'surtitres',name:'les surtitres',r:[143,57,34,11],w:[P.x,140],examiner:SURT},
@@ -76,12 +76,15 @@ async function placer(){P.face=-1;O.face=1;
   check('tOuvreuse');O.tx=-40;if(skipAll)O.x=-40}
 function attendre(ok){return new Promise(f=>{const i=setInterval(()=>{if(ok()||skipAll){clearInterval(i);f()}},40)})}
 async function sInstaller(){if(!S.f.tOuvreuse)return say('yvan',TX('arrivee.attendre',"L'ouvreuse va nous placer."));await walkTo(PL_YVAN,140);await attendreBogdan(PL_BOGDAN);P.face=B.face=0;await waitSkip(250);SFX.siege();assisDos=true;await waitSkip(1100);check('tPlace');await go('places',122,60);assisDos=false;
-  await say('bogdan',TX('places.arrivee1',"Voilà, on est installés."));await say('yvan',TX('places.arrivee2',"Et juste à temps."))}
+  await say('bogdan',TX('places.arrivee1',"Voilà, on est installés."));await say('yvan',TX('places.arrivee2',"Et juste à temps."));
+  await poserManteau()}
+async function poserManteau(){SFX.tissu();S.f.manteau=true;await waitSkip(500);await say('yvan',TX('places.manteau',"Je pose mon manteau devant moi."));
+  await say('bogdan',TX('places.soif1',"Dis, j'ai soif. Tu pourrais aller me chercher une boisson ?"));await say('yvan',TX('places.soif2',"D'accord, j'y vais avant que ça commence."));S.f.soif=true;renderCheck()}
 function attendreBogdan(x){B.tx=x;B.but=true;return new Promise(f=>{const i=setInterval(()=>{if(Math.abs(B.x-x)<1||skipAll){B.x=x;B.but=false;B.walk=false;clearInterval(i);f()}},40)})}
 /* vue depuis nos places : Céline et sa fille juste devant */
 function drawVue(){salleVivante();garde2();rh(0,111,W,33,'#2a0a0e');
   [[22,'s2'],[64,'s5'],[262,'s3'],[304,'s4']].forEach(([x,id])=>drawDos(id,x,112,1.6));
-  drawDos('lea',124,111,2.2);drawDos('celine',196,109,2.2);for(let x=-14;x<W;x+=72)siege2(x+3,136,66,20);poussiere()}
+  drawDos('lea',124,111,2.2);drawDos('celine',196,109,2.2);for(let x=-14;x<W;x+=72)siege2(x+3,136,66,20);if(S.f.manteau)drawManteau(160,123,1.2);poussiere()}
 ROOMS.vue={walk:[0,320,0,144],draw:drawVue,spots:()=>[
   {id:'lustre',name:'le lustre',r:[136,0,48,36],w:[0,0],examiner:LUSTRE},{id:'rideau',name:'le rideau',r:[100,37,120,48],w:[0,0],examiner:RIDEAU},{id:'surtitres',name:'les surtitres',r:[143,57,34,11],w:[0,0],examiner:SURT},
   {id:'loges',name:'les balcons',r:[0,14,80,62],w:[0,0],examiner:()=>say('yvan',TX('vue.balcons',"Les balcons se remplissent."))},

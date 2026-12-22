@@ -9,11 +9,14 @@ function tone(f,d,{type='square',vol=.12,at=0,f2,a=.01}={}){const x=ac();if(!x||
 let waterSrc=null;
 function water(on){const x=ac();if(!x)return;if(on){if(muted||waterSrc)return;const s=x.createBufferSource();s.buffer=noiseBuf(x,2);s.loop=true;const fl=x.createBiquadFilter();fl.type='bandpass';fl.frequency.value=420;fl.Q.value=.9;const g=x.createGain();g.gain.value=.035;s.connect(fl).connect(g).connect(x.destination);s.start();waterSrc={s,g}}
   else if(waterSrc){const w=waterSrc;waterSrc=null;w.g.gain.setTargetAtTime(0.0001,x.currentTime,.3);w.s.stop(x.currentTime+1.5)}}
-const VOIX={yvan:150,bogdan:115,celine:250,lea:320,ouvreuse:275,narr:0};
+const VOIX={yvan:150,bogdan:115,celine:250,lea:320,ouvreuse:275,mamie:210,barman:125,narr:0};
 const SFX={
  pick:()=>{tone(660,.08,{type:'triangle',vol:.08});tone(990,.14,{type:'triangle',vol:.08,at:.07})},
  door:()=>noise(.3,{f:500,f2:200,vol:.12,a:.08}),
  pas:()=>noise(.07,{f:260,vol:.12}),
+ pieces:()=>{for(let i=0;i<5;i++)tone(2100+Math.random()*1500,.09,{type:'triangle',vol:.07,at:i*.07})},
+ tissu:()=>noise(.45,{type:'bandpass',f:1400,f2:600,q:.7,vol:.2,a:.08}),
+ verser:()=>{for(let i=0;i<9;i++)tone(380+i*45,.08,{type:'sine',vol:.09,at:i*.08,f2:520+i*50})},
  siege:()=>{noise(.35,{f:380,f2:160,vol:.3,a:.03});tone(170,.12,{type:'triangle',f2:90,vol:.12,at:.05})},
  voix:w=>{const f=VOIX[w];if(f)for(let i=0;i<4;i++)tone(f*(1+Math.random()*.25),.06,{type:'triangle',vol:.05,at:i*.085})}
 };

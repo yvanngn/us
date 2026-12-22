@@ -20,6 +20,9 @@ const TRACKS={ // mélodies originales
  foyer:{spb:.27,len:48,vol:.5,voices:[
   {kind:'flute',notes:seq("G4:2 B4:1 D5:2 E5:1 D5:3 -:3 C5:2 A4:1 F#4:2 A4:1 G4:3 -:3 E4:2 G4:1 C5:2 B4:1 A4:3 -:3 F#4:2 A4:1 D5:2 C5:1 B4:3 G4:3")},
   {kind:'harp',notes:seq("G2:1 D3:1 B3:1 G2:1 D3:1 B3:1 G2:1 D3:1 B3:1 G2:1 D3:1 B3:1 D3:1 A3:1 C4:1 D3:1 A3:1 C4:1 G2:1 D3:1 B3:1 G2:1 D3:1 B3:1 C3:1 G3:1 E4:1 C3:1 G3:1 E4:1 A2:1 E3:1 C4:1 A2:1 E3:1 C4:1 D3:1 A3:1 C4:1 D3:1 A3:1 C4:1 G2:1 D3:1 B3:1 G2:1 D3:1 B3:1")}]}};
+TRACKS.bar={spb:.21,len:64,vol:.5,swing:.05,voices:[
+  {kind:'ep',notes:seq("E4:3 G4:1 A4:2 B4:2 D5:4 B4:4 C5:3 A4:1 F#4:2 A4:2 G4:8 E4:3 G4:1 B4:2 D5:2 E5:4 C5:4 B4:3 G4:1 A4:2 F#4:2 G4:8")},
+  {kind:'bass',notes:seq("E2:4 G2:4 A2:4 B2:4 C3:4 D3:4 G2:4 D2:4 E2:4 B2:4 C3:4 A2:4 D3:4 D2:4 G2:4 G2:4")}]};
 let MUS={name:null,out:null,timer:null,next:0,loop:0};
 function playMusic(name){if(MUS.name===name&&MUS.out)return;stopMusic();if(muted||!name)return;const x=ac();if(!x)return;const tr=TRACKS[name];
   const out=x.createGain();out.gain.value=0;out.gain.linearRampToValueAtTime(.16*tr.vol,x.currentTime+1);out.connect(x.destination);
@@ -28,4 +31,4 @@ function playMusic(name){if(MUS.name===name&&MUS.out)return;stopMusic();if(muted
      tr.voices.forEach(v=>v.notes.forEach(([st,m,du])=>{let tt=base+st*tr.spb;if(tr.swing&&st%2===1)tt+=tr.swing;inst(v.kind,m,tt,du*tr.spb,out)}));MUS.next+=dur}};
   sched();MUS.timer=setInterval(sched,200)}
 function stopMusic(){if(MUS.timer)clearInterval(MUS.timer);if(MUS.out&&AC){const o=MUS.out;o.gain.cancelScheduledValues(AC.currentTime);o.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(()=>o.disconnect(),1500)}MUS={name:null,out:null,timer:null}}
-function roomMusic(){if(mode==='play'){playMusic('foyer');water(true)}else playMusic('nuit')}
+function roomMusic(){if(mode==='play'){playMusic({bar:'bar',balcon:'nuit'}[S.room]||'foyer');water(S.room!=='balcon')}else playMusic('nuit')}

@@ -5,6 +5,7 @@ js/donnees/icones.js
 js/scenes/salle.js
 js/scenes/places.js
 js/scenes/place.js
+js/scenes/bar.js
 js/moteur/interface.js
 js/moteur/moteur.js
 js/moteur/boucle.js

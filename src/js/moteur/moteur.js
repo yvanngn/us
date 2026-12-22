@@ -9,8 +9,8 @@ function say(who,text){if(!skipAll)SFX.voix(who);queued=null;lastSay={who:argume
   function done(){clearInterval(tick);clearTimeout(tm);speech=null;placeSpeech();skipFn=null;setTimeout(res,150)}})}
 const echap=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let lastSp='';
-const NOMS={yvan:'Yvan',bogdan:'Bogdan',celine:'La dame à la tresse',lea:'La jeune femme',ouvreuse:'L’ouvreuse',narr:''};
-const COUL={yvan:'#ff9dbb',bogdan:'#8fc4ff',celine:'#ffe9c4',lea:'#a6e0d2',ouvreuse:'#ffc98a',narr:'#ffd36a'};
+const NOMS={yvan:'Yvan',bogdan:'Bogdan',celine:'La dame à la tresse',lea:'La jeune femme',ouvreuse:'L’ouvreuse',mamie:'La dame âgée',barman:'Le barman',narr:''};
+const COUL={yvan:'#ff9dbb',bogdan:'#8fc4ff',celine:'#ffe9c4',lea:'#a6e0d2',ouvreuse:'#ffc98a',mamie:'#d8b8f0',barman:'#ffd0a0',narr:'#ffd36a'};
 /* Dialogue à choix multiples : choose([[texte,valeur],...]) → valeur. V2 : liste en bas ; V1 : même liste, style classique */
 const choixEl=$('choix');choixEl.addEventListener('pointerdown',e=>e.stopPropagation());choixEl.addEventListener('click',e=>e.stopPropagation());
 function choose(opts){speech=null;placeSpeech();if(typeof TEST_CHOIX!=='undefined'&&TEST_CHOIX.length){const v=TEST_CHOIX.shift();return Promise.resolve(v===undefined?opts[0][1]:v)}
@@ -21,7 +21,7 @@ function placeSpeech(){if(!speech){speechEl.style.display='none';lastSp='';retur
   const h=(nom?'<b>'+nom+'</b>':'')+echap(s.text.slice(0,n))+'<span style="visibility:hidden">'+echap(s.text.slice(n))+'</span>';if(h!==lastSp){lastSp=h;speechEl.innerHTML=h}}
 speechEl.addEventListener('click',e=>{e.stopPropagation();if(skipFn)skipFn()});
 
-function walkTo(x,y){if(S.room!=='arrivee')return Promise.resolve();const R=ROOMS[S.room].walk;P.tx=Math.max(R[0],Math.min(R[1],x));P.ty=Math.max(R[2],Math.min(R[3],y));P.walk=true;
+function walkTo(x,y){if(!ROOMS[S.room].marche)return Promise.resolve();const R=ROOMS[S.room].walk;P.tx=Math.max(R[0],Math.min(R[1],x));P.ty=Math.max(R[2],Math.min(R[3],y));P.walk=true;
   return new Promise(res=>{if(P.res)P.res();P.res=res})}
 async function run(fn){busy=true;skipAll=false;const before=JSON.stringify([S.room,S.inv,S.f]);const v=verb;try{await fn()}catch(e){console.error(e)}busy=false;skipAll=false;
   const failed=JSON.stringify([S.room,S.inv,S.f])===before;resetVerb();if(failed&&v&&mode==='play'){verb=v;updVerbs()}if(nextVerb&&mode==='play'){verb=nextVerb;pending=null;renderInv();updVerbs()}nextVerb=null;save();setTimeout(replayQueued,0)}
@@ -55,7 +55,7 @@ stage.addEventListener('contextmenu',e=>{e.preventDefault();onRight(e)});
 function onRight(e){if(skipFn){skipFn();return}if(busy||mode!=='play')return;const [px,py]=toScene(e);const h=hitSpot(px,py);if(!h)return;
   ouvrirRoue(h,e.clientX,e.clientY)}
 /* Roue des actions V2 (comme Low Kanta) : clic gauche = action évidente, clic droit (ou appui long) = roue, toutes les actions sur toute cible */
-const PERSOS=['bogdan','celine','lea','ouvreuse'];
+const PERSOS=['bogdan','celine','lea','ouvreuse','mamie','barman'];
 const ROUE=[['ouvrir','🚪','Ouvrir'],['examiner','👁️','Examiner'],['prendre','✋','Prendre'],['utiliser','⚙️','Utiliser'],['parler','💬','Parler']];
 const ROUE_OBJ=ROUE,ROUE_PERSO=ROUE; // tuto
 const roueEl=$('roue');let roueFermee=0;
@@ -88,6 +88,7 @@ document.getElementById('app').addEventListener('contextmenu',e=>{ if(!e.target.
 async function act(h,right){
   if(pending){const f=h.with&&h.with[pending];return f?f():say('yvan',TX('moteur.rate',"Ça ne marche pas."))}
   if(h.exit&&!right)return h.exit();
+  if(!verb&&h.click)return h.click();
   if(!verb)verb=PERSOS.includes(h.id)?'parler':'examiner';
   if(h[verb])return h[verb]();
   return say('yvan',verb==='parler'?TX('moteur.parler',"Ça ne répond pas."):no())}
