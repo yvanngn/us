@@ -27,7 +27,7 @@ async def main():
       await clic(122,74);await libre();v(nom+' : pièces trouvées dans le manteau',await pg.evaluate("S.inv.includes('pieces')"))
       await pg.evaluate("S.room='bar';P.x=P.tx=150;P.y=P.ty=138");await clic(156,78);await choisir(1);await libre();v(nom+' : boisson payée',await pg.evaluate("S.inv.includes('boisson')&&!S.inv.includes('pieces')"));await cap('11boisson')
       await pg.evaluate("S.room='places'");await clic(182,45);await libre();v(nom+' : Bogdan a sa boisson',await pg.evaluate("S.f.tBoisson&&!S.inv.includes('boisson')"))
-      v(nom+' : Bogdan a une envie pressante',await pg.evaluate("S.f.envie"));await clic(94,95);await libre();v(nom+' : Céline sourit',await pg.evaluate("lastSay.text.includes('sourit')"))
+      v(nom+' : Bogdan a une envie pressante',await pg.evaluate("S.f.envie"));await clic(20,140);await pg.wait_for_function("S.room==='vue'&&!busy");await pg.wait_for_timeout(200);await cap('7vue');await clic(160,94);await libre();v(nom+' : Céline sourit',await pg.evaluate("lastSay.text.includes('sourit')"))
       async def salle(x):await pg.evaluate(f"S.room='{x}';P.x=P.tx=190;P.y=P.ty=132")
       await salle('couloir');await clic(211,105);await libre();v(nom+' : poubelle refusée sans raison',await pg.evaluate("!S.inv.includes('programme')"))
       await salle('places');await clic(20,50);await libre();await pg.click('#inv .slot:nth-child(2)');await clic(20,50);await libre();v(nom+' : Yvan garde son fascicule',await pg.evaluate("S.f.sansProg&&S.inv.includes('fascicule')&&lastSay.text.includes('souvenir')"))

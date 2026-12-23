@@ -9,7 +9,7 @@ function say(who,text){if(!skipAll)SFX.voix(who);queued=null;lastSay={who:argume
   function done(){clearInterval(tick);clearTimeout(tm);speech=null;placeSpeech();skipFn=null;setTimeout(res,150)}})}
 const echap=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let lastSp='';
-const NOMS={yvan:'Yvan',bogdan:'Bogdan',celine:'La dame à la tresse',lea:'La jeune femme',ouvreuse:'L’ouvreuse',mamie:'La dame âgée',barman:'Le barman',voisin:'Le voisin de la dame',bb:'Le fan de Big Bang Theory',hm:'Le fan de How I Met',vigile:'La sécurité',narr:''};
+const NOMS={yvan:'Yvan',bogdan:'Bogdan',celine:'La spectatrice séduisante',lea:'La jeune femme',ouvreuse:'L’ouvreuse',mamie:'La dame âgée',barman:'Le barman',voisin:'Le voisin de la dame',bb:'Le fan de Big Bang Theory',hm:'Le fan de How I Met',vigile:'La sécurité',narr:''};
 const COUL={yvan:'#ff9dbb',bogdan:'#8fc4ff',celine:'#ffe9c4',lea:'#a6e0d2',ouvreuse:'#ffc98a',mamie:'#d8b8f0',barman:'#ffd0a0',voisin:'#c4dc9a',bb:'#9be0a4',hm:'#ffd060',vigile:'#c0c8e0',narr:'#ffd36a'};
 /* Dialogue à choix multiples : choose([[texte,valeur],...]) → valeur. V2 : liste en bas ; V1 : même liste, style classique */
 const choixEl=$('choix');choixEl.addEventListener('pointerdown',e=>e.stopPropagation());choixEl.addEventListener('click',e=>e.stopPropagation());

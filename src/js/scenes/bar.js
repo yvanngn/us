@@ -28,7 +28,7 @@ ROOMS.couloir={marche:1,walk:[12,308,130,141],draw:drawCouloir,spots:()=>[
   {id:'escalier',name:'l’escalier',r:[146,20,52,92],w:[172,130],exit:()=>say('yvan',TX('couloir.escalier',"Je ne vais pas redescendre, le spectacle va commencer.")),utiliser:()=>say('yvan',TX('couloir.escalier',"Je ne vais pas redescendre, le spectacle va commencer."))},
   {id:'poubelle',name:'la poubelle',r:[199,86,23,31],w:[211,130],click:fouillerPoubelle,ouvrir:fouillerPoubelle,prendre:fouillerPoubelle,utiliser:fouillerPoubelle,examiner:()=>say('yvan',TX('poubelle.ex',"Une poubelle en laiton. Même les poubelles sont chics, ici."))},
   {id:'bogdan',name:'Bogdan',vis:enEntracte,r:[73,72,22,59],w:[108,138],examiner:()=>say('yvan',TX('entracte.bogdan',"Bogdan a l'air conquis.")),parler:bogdanChansons},
-  {id:'celine',name:'la dame à la tresse',vis:enEntracte,r:[140,71,23,59],w:[124,138],examiner:()=>say('yvan',TX('entracte.celine',"C'est elle qui se retournait pendant la pièce.")),parler:TIMIDE,utiliser:TIMIDE},
+  {id:'celine',name:'la spectatrice séduisante',vis:enEntracte,r:[140,71,23,59],w:[124,138],examiner:()=>say('yvan',TX('entracte.celine',"C'est elle qui se retournait pendant la pièce.")),parler:TIMIDE,utiliser:TIMIDE},
   {id:'lea',name:'la jeune femme',vis:enEntracte,r:[166,70,23,59],w:[204,138],examiner:()=>say('yvan',TX('entracte.leaex',"Elle est venue avec sa mère.")),parler:PLUTOTMERE,utiliser:PLUTOTMERE},
   {id:'bar',name:'le bar',r:[223,12,86,100],w:[265,130],exit:()=>go('bar',34,138),utiliser:()=>go('bar',34,138)}]};
 function peindreBar(){

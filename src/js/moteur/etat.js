@@ -19,5 +19,5 @@ const P={face:-1,x:262,y:140,tx:262,ty:140,walk:false,res:null};
 const B={face:-1,x:290,y:140,tx:290,walk:false};
 /* l'ouvreuse attend dans l'allée, puis guide jusqu'aux places */
 const O={x:216,tx:216,y:139,face:1,walk:false};
-let assisDos=false,regard=0,celineTournee=false;
+let assisDos=false,regard=0;
 const ROOMS={};

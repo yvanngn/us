@@ -1,4 +1,4 @@
-/* Contrechamp : nos places vues de face, Yvan et Bogdan au dernier rang, Céline et sa fille devant */
+/* Contrechamp : nos places vues de face, Yvan et Bogdan au dernier rang, d'autres spectateurs devant (Céline est deux rangs plus loin, hors champ) */
 function siegeFace(x,y){for(let k=0;k<60;k+=.5){const a=k<9?d2(9-Math.sqrt(81-(9-k)*(9-k))):0;rh(x-23+a,y+k,46-2*a,.5,k<1.5?'#d8ac54':'#5e0e18')}
   for(let k=2;k<60;k+=.5){const a=k<9?d2(9-Math.sqrt(81-(9-k)*(9-k))):0;rh(x-21+a,y+k,42-2*a,.5,'#8e1a28')}rh(x-20,y+9,1,50,'#c03a48');rh(x+17,y+9,3,50,'#6a101c');for(let i=0;i<3;i++)for(let j=0;j<5;j++)rh(x-13+j*6.5,y+8+i*9,.5,.5,'#4a0a12')}
 function peindrePlaces(){
@@ -14,7 +14,7 @@ function peindrePlaces(){
   panneau2(284,20,22,8,'#0f7a44','#5ae090','#064022');ctx.fillStyle='#eafff0';ctx.font='bold 6px Georgia';ctx.fillText('SORTIE',285,26.2,20);
   [40,159,246].forEach(x=>{rh(x-.5,30,1,8,'#c99a45');rh(x-3,37,6,1,'#f0d080');ovale2(x,28,4.5,4.5,'#d8786a');ovale2(x-.5,27.5,3.8,3.8,'#ffb8a4');ovale2(x-1.5,26,1.5,1.5,'#fff4ea')})}
 function drawPlaces(){fond('places',peindrePlaces);ctx.globalCompositeOperation='lighter';[40,159,246].forEach((x,i)=>glow(x,28,34+Math.sin(t/30+i),'rgba(255,130,90,.30)'));glow(295,24,14,'rgba(60,255,140,.12)');ctx.globalCompositeOperation='source-over';
-  const qui=speech?speech.who:'',vers=(moi,x)=>{const c={yvan:122,bogdan:182,celine:94,lea:152}[qui];return qui===moi||!c?((t+x*5)%420<70?(x%2?1:-1):0):Math.sign(c-x)};
+  const qui=speech?speech.who:'',vers=(moi,x)=>{const c={yvan:122,bogdan:182,mamie:70,voisin:22}[qui];return qui===moi||!c?((t+x*5)%420<70?(x%2?1:-1):0):Math.sign(c-x)};
   [22,70,122,182,234].forEach(x=>siegeFace(x,30));
   drawBuste('voisin',22,50,{g:vers('voisin',22)});{const tel=noirK<.3&&t%780<330||(speech&&speech.who==='mamie'&&false);drawBuste('mamie',70,52,{d:tel,g:tel?0:vers('mamie',70)});if(tel){sprite('tel',8,2,16,18,()=>{ovale2(-5,9,2.5,3,'#dcb498');ovale2(5,9,2.5,3,'#c89c80');rh(-4,0,8,13,'#16161c');rh(-3.5,.5,7,.5,'#4a4a58');ovale2(0,2.5,1,1,'#3a3a48');rh(-5,8,1.5,3,'#efcdb4');rh(3.5,8,1.5,3,'#dcb498')},70,72);ctx.globalCompositeOperation='lighter';glow(70,66,20,'rgba(120,170,255,'+(.30+.04*Math.sin(t/9))+')');ctx.globalCompositeOperation='source-over'}}
   drawBuste('s2',234,49);
@@ -23,7 +23,7 @@ function drawPlaces(){fond('places',peindrePlaces);ctx.globalCompositeOperation=
   [40,94,152,210,264].forEach(x=>siegeFace(x,78));
   if(S.f.manteau&&!cacheK)drawManteau(123,74);
   drawBuste('s5',40,97);drawBuste('s4',264,97);
-  drawBuste('celine',94,94,{g:vers('celine',94),s:celineTournee});drawBuste('lea',152,96,{g:vers('lea',152)});
+  drawBuste('s1',94,96);drawBuste('s3',152,97);
   ctx.globalCompositeOperation='lighter';glow(160,150,150,'rgba(255,170,80,.10)');ctx.globalCompositeOperation='source-over';noirSalle(.72)}
 ROOMS.places={walk:[0,320,0,144],draw:drawPlaces,spots:()=>[
   {id:'sortie',name:'sortir de la salle',r:[262,18,58,64],w:[0,0],exit:sortirSalle,ouvrir:sortirSalle,utiliser:sortirSalle},
@@ -34,8 +34,6 @@ ROOMS.places={walk:[0,320,0,144],draw:drawPlaces,spots:()=>[
   {id:'bogdan',name:'Bogdan',r:[168,28,30,60],w:[0,0],examiner:()=>say('narr',TX('arrivee.bogdan',"Bogdan, l'ami d'Yvan.")),with:{boisson:donnerBoisson,bouteille:donnerBouteille},parler:async()=>{if(S.inv.includes('boisson'))return donnerBoisson();if(S.f.envie&&S.inv.includes('bouteille'))return donnerBouteille();
     if(S.f.envie&&!S.f.tBogdan){await say('yvan',TX('envie.ca1',"Ça va, tu tiens ?"));return say('bogdan',TX('envie.ca2',"Pas longtemps. Dépêche-toi !"))}const c=await choose([["Tu vois bien d'ici ?",1],["Ça commence bientôt.",2],...(S.f.soif&&!S.f.tBoisson?[["Tu voulais une boisson ?",3]]:[]),["Rien, laisse.",0]]);if(c===3){await say('yvan',TX('places.b5',"Tu voulais une boisson ?"));return say('bogdan',TX('places.b6',"Oui, j'ai soif. Ce que tu veux."))}
     if(c===1){await say('yvan',TX('places.b1',"Tu vois bien d'ici ?"));return say('bogdan',TX('places.b2',"Très bien. Et toi ?"))}if(c===2){await say('yvan',TX('places.b3',"Ça commence bientôt."));return say('bogdan',TX('places.b4',"Alors on éteint les téléphones."))}}},
-  {id:'lea',name:'la jeune femme',r:[137,76,30,66],w:[0,0],examiner:()=>say('yvan',TX('places.lea',"Elle ressemble à la dame d'à côté. Sa fille, peut-être.")),parler:()=>say('narr',TX('places.lea2',"Elle attend que le rideau se lève."))},
-  {id:'celine',name:'la dame à la tresse',r:[79,74,30,68],w:[0,0],examiner:()=>say('yvan',TX('places.celine',"Une dame brune, une tresse sur l'épaule.")),parler:async()=>{celineTournee=true;SFX.pick();await say('narr',TX('places.celine2',"La dame se retourne et sourit."));celineTournee=false}},
   {id:'scene',name:'regarder la scène',r:[0,130,320,14],w:[0,0],exit:()=>go('vue',160,140),examiner:()=>go('vue',160,140),utiliser:()=>go('vue',160,140)}]};
 async function fouiller(){if(S.f.fouille)return say('yvan',TX('manteau.vide2',"Il n'y a plus rien dans les poches."));
   SFX.tissu();await waitSkip(600);await say('yvan',TX('manteau.1',"Voyons, dans quelle poche..."));SFX.tissu();await waitSkip(500);SFX.pieces();S.f.fouille=true;addItem('pieces');await say('yvan',TX('manteau.2',"Ah, voilà des pièces !"))}

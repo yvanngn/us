@@ -12,7 +12,7 @@ Après une heure et demie, entracte (Céline s'est souvent retournée vers Yvan)
 |---|---|
 | Yvan (héros) | photo : cheveux ébouriffés poivre et sel, sweat bordeaux, chaîne dorée |
 | Bogdan | ami d'Yvan, même taille, brun, cheveux courts, lunettes |
-| Céline | photo : brune, tresse sur l'épaule, haut blanc en V |
+| Céline | photo : brune, tresse sur l'épaule avec des mèches détachées, peu de taches de rousseur, haut blanc en V. Dans le jeu : « la spectatrice séduisante ». Assise **deux rangs devant** Yvan (invisible sur le plan où il pose son manteau) |
 | Léa, fille de Céline | 23 ans, sa mère en plus jeune et plus fine |
 | L'ouvreuse | dame asiatique, place les spectateurs et donne le fascicule |
 | Dame âgée | voisine d'Yvan, regarde son téléphone de temps en temps |

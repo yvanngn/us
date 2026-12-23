@@ -18,7 +18,7 @@ async function donnerBouteille(){if(!S.f.envie)return say('yvan',TX('bouteille.t
   S.inv=S.inv.filter(x=>x!=='bouteille');renderInv();SFX.tissu();cacheK=1;await waitSkip(900);SFX.filet();await waitSkip(2600);await say('bogdan',TX('fin.3',"Ouf..."));SFX.tissu();cacheK=0;await waitSkip(500);
   await say('bogdan',TX('fin.4',"Tiens, je te la rends."));addItem('pleine');await say('yvan',TX('fin.5',"Euh... merci."));
   await say('yvan',TX('fin.6',"Tu sais, tu aurais eu le temps d'aller aux toilettes."));await say('bogdan',TX('fin.7',"C'est vrai."));check('tBogdan');await leverDeRideau()}
-async function leverDeRideau(){S.f.noir=true;stopMusic();water(false);await waitSkip(2300);await go('vue',160,140);SFX.coups();await waitSkip(2700);S.f.spectacle=true;roomMusic();save();await waitSkip(4200);
+async function leverDeRideau(){S.f.noir=true;stopMusic();await waitSkip(2300);await go('vue',160,140);SFX.coups();await waitSkip(2700);S.f.spectacle=true;roomMusic();save();await waitSkip(4200);
   titleEl.innerHTML='<span class="t">La pièce commence</span>';titleEl.style.opacity=1;await waitSkip(3600);titleEl.style.opacity=0;await waitSkip(600);await leSpectacle()}
 /* le plateau : une vieille rue la nuit, décor inventé */
 function peindrePlateau(){bandes2(103,37,114,49,['#101a3a','#1a2a54','#28406c','#3c5a80','#58708a']);for(let i=0;i<26;i++)rh(d2(104+rnd(i)*112),d2(38+rnd(i+9)*18),.5,.5,'#dfe8ff');ovale2(188,47,5,5,'#f6eecb');ovale2(186.5,46,3.5,3.5,'#fffbe6');

@@ -10,9 +10,7 @@ function noiseBuf(a,d){const k=Math.round(d*100);if(NBUF[k])return NBUF[k];retur
 function mkNoise(a,d){const b=a.createBuffer(1,Math.max(1,a.sampleRate*d|0),a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;return b}
 function noise(d,{type='lowpass',f=1000,q=1,vol=.3,at=0,a=.01,f2}={}){const x=ac();if(!x||muted)return;const t0=x.currentTime+at;const s=x.createBufferSource();s.buffer=noiseBuf(x,d);const fl=x.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t0);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t0+d);fl.Q.value=q;const g=x.createGain();g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+a);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);s.connect(fl).connect(g).connect(bus(x,'sfx'));s.start(t0);s.stop(t0+d+.05)}
 function tone(f,d,{type='square',vol=.12,at=0,f2,a=.01}={}){const x=ac();if(!x||muted)return;const t0=x.currentTime+at;const o=x.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);const g=x.createGain();g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+a);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(g).connect(bus(x,'sfx'));o.start(t0);o.stop(t0+d+.05)}
-let waterSrc=null;
-function water(on){const x=ac();if(!x)return;if(on){if(muted||waterSrc)return;const s=x.createBufferSource();s.buffer=noiseBuf(x,2);s.loop=true;const fl=x.createBiquadFilter();fl.type='bandpass';fl.frequency.value=420;fl.Q.value=.9;const g=x.createGain();g.gain.value=.035;s.connect(fl).connect(g).connect(bus(x,'sfx'));s.start();waterSrc={s,g}}
-  else if(waterSrc){const w=waterSrc;waterSrc=null;w.g.gain.setTargetAtTime(0.0001,x.currentTime,.3);w.s.stop(x.currentTime+1.5)}}
+
 let pluieSrc=null;
 function sonPluie(on){const x=ac();if(!x)return;if(on){if(muted||pluieSrc)return;const s=x.createBufferSource();s.buffer=noiseBuf(x,2);s.loop=true;const f=x.createBiquadFilter();f.type='bandpass';f.frequency.value=2600;f.Q.value=.35;const g=x.createGain();g.gain.value=.07;s.connect(f).connect(g).connect(bus(x,'sfx'));s.start();pluieSrc={s,g}}
   else if(pluieSrc){const w=pluieSrc;pluieSrc=null;w.g.gain.setTargetAtTime(.0001,x.currentTime,.3);w.s.stop(x.currentTime+1.5)}}
@@ -40,5 +38,5 @@ const SFX={
 };
 document.addEventListener('pointerdown',()=>ac());
 function updSnd(){document.getElementById('sndBtn').textContent='Son : '+(muted?'OFF':'ON')}
-document.getElementById('sndBtn').onclick=()=>{muted=!muted;if(muted){water(false);sonPluie(false);stopMusic()}else roomMusic();try{localStorage.setItem('chatelet_mute',muted?'1':'0')}catch(e){}updSnd()};updSnd();
+document.getElementById('sndBtn').onclick=()=>{muted=!muted;if(muted){sonPluie(false);stopMusic()}else roomMusic();try{localStorage.setItem('chatelet_mute',muted?'1':'0')}catch(e){}updSnd()};updSnd();
 

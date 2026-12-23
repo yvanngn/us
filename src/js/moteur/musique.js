@@ -48,5 +48,5 @@ function playMusic(name){if(MUS.name===name&&MUS.out)return;stopMusic();if(muted
      tr.voices.forEach(v=>v.notes.forEach(([st,m,du])=>{let tt=base+st*tr.spb;if(tr.swing&&st%2===1)tt+=tr.swing;inst(v.kind,m,tt,du*tr.spb,out)}));MUS.next+=dur}};
   sched();MUS.timer=setInterval(sched,200)}
 function stopMusic(){if(MUS.timer)clearInterval(MUS.timer);if(MUS.out&&AC){const o=MUS.out;o.gain.cancelScheduledValues(AC.currentTime);o.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(()=>o.disconnect(),1500)}MUS={name:null,out:null,timer:null}}
-function roomMusic(){sonPluie(mode==='play'&&S.room==='rue');if(mode!=='play')return playMusic('nuit');if(S.f.noir){water(false);return S.f.spectacle?playMusic('piece'):stopMusic()}
-  water(!['balcon','rue'].includes(S.room));playMusic(S.room==='balcon'&&enEntracte()&&!S.f.tBagarre?'bagarre':{bar:'bar',balcon:'nuit',regard:'nuit',descente:'descente',marches:'descente',rue:'pluie'}[S.room]||'foyer')}
+function roomMusic(){sonPluie(mode==='play'&&S.room==='rue');if(mode!=='play')return playMusic('nuit');if(S.f.noir){return S.f.spectacle?playMusic('piece'):stopMusic()}
+  playMusic(S.room==='balcon'&&enEntracte()&&!S.f.tBagarre?'bagarre':{bar:'bar',balcon:'nuit',regard:'nuit',descente:'descente',marches:'descente',rue:'pluie'}[S.room]||'foyer')}

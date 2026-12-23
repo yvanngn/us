@@ -2,7 +2,7 @@
 let celineRegard=0,marcheT=0,jet=null,pleurs=0;const HM={x:172,parti:false};
 async function carton(txt,ms=3000){fadeEl.style.opacity=1;await wait(400);titleEl.classList.add('carton');titleEl.innerHTML='<span class="t">'+txt+'</span>';titleEl.style.opacity=1;await waitSkip(ms);titleEl.style.opacity=0;await wait(skipAll?100:700);titleEl.classList.remove('carton')}
 async function seRetourne(ms){celineRegard=1;await waitSkip(ms);celineRegard=0;await waitSkip(900)}
-async function leSpectacle(){skipAll=false;if(S.room!=='vue')await go('vue',160,140);rideauK=noirK=1;await waitSkip(1200);await seRetourne(1900);await say('yvan',TX('piece.1',"(La dame de devant s'est retournée...)"));await waitSkip(1200);await seRetourne(2300);await say('yvan',TX('piece.2',"(Encore ? C'est moi qu'elle regarde ?)"));await waitSkip(900);await seRetourne(1500);await entracte()}
+async function leSpectacle(){skipAll=false;if(S.room!=='vue')await go('vue',160,140);rideauK=noirK=1;await waitSkip(1200);await seRetourne(1900);await say('yvan',TX('piece.1',"(La spectatrice séduisante s'est retournée...)"));await waitSkip(1200);await seRetourne(2300);await say('yvan',TX('piece.2',"(Encore ? C'est moi qu'elle regarde ?)"));await waitSkip(900);await seRetourne(1500);await entracte()}
 async function entracte(){skipAll=false;stopMusic();await carton('Une heure et demie plus tard');SFX.bravo();await carton('Entracte',2200);
   S.f.entracte=true;S.f.noir=S.f.spectacle=false;noirK=rideauK=0;S.room='couloir';P.x=P.tx=112;P.y=P.ty=138;P.walk=false;roomMusic();save();await fade(false);await bogdanChansons()}
 async function bogdanChansons(){await say('bogdan',TX('entracte.1',"Je trouve les chansons très belles."));await say('bogdan',TX('entracte.2',"J'avais lu la pièce quand j'étais plus jeune."))}
@@ -31,7 +31,7 @@ async function finPiece(){S.f.acte2=true;await fade(true);S.room='vue';S.f.noir=
 async function laFin(){skipAll=false;noirK=rideauK=1;await waitSkip(1500);await seRetourne(2200);await say('yvan',TX('fin2.1',"(Elle se retourne encore...)"));await waitSkip(1000);
   stopMusic();await carton('La fin de la pièce',2200);S.f.spectacle=false;S.f.noir=false;rideauK=0;SFX.bravo();await fade(false);await waitSkip(3200);
   await say('bogdan',TX('fin2.2',"Bravo ! C'était magnifique."));await fade(true);skipAll=false;S.room='regard';regardK=0;P.walk=false;playMusic('nuit');await fade(false);await waitSkip(1600);
-  await say('narr',TX('fin2.3',"En sortant, la dame à la tresse jette un regard insistant à Yvan."));regardK=1;await waitSkip(1500);await say('narr',TX('fin2.4',"Un sourire se dessine sur ses lèvres."));regardK=2;await waitSkip(1200);await say('narr',TX('fin2.5',"Yvan rougit."));await waitSkip(1200);
+  await say('narr',TX('fin2.3',"En sortant, la spectatrice séduisante jette un regard insistant à Yvan."));regardK=1;await waitSkip(1500);await say('narr',TX('fin2.4',"Un sourire se dessine sur ses lèvres."));regardK=2;await waitSkip(1200);await say('narr',TX('fin2.5',"Yvan rougit."));await waitSkip(1200);
   await fade(true);await laDescente()}
 let regardK=0;
 function drawRegard(){fond('regard',()=>{peindreCouloir();ctx.fillStyle='rgba(30,6,14,.55)';ctx.fillRect(0,0,W,H)});halo([[134,58],[212,30],[76,30]],'rgba(255,170,90,.25)',40);
