@@ -9,8 +9,8 @@ function say(who,text){if(!skipAll)SFX.voix(who);queued=null;lastSay={who:argume
   function done(){clearInterval(tick);clearTimeout(tm);speech=null;placeSpeech();skipFn=null;setTimeout(res,150)}})}
 const echap=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let lastSp='';
-const NOMS={yvan:'Yvan',bogdan:'Bogdan',celine:'La dame à la tresse',lea:'La jeune femme',ouvreuse:'L’ouvreuse',mamie:'La dame âgée',barman:'Le barman',voisin:'Le voisin de la dame',narr:''};
-const COUL={yvan:'#ff9dbb',bogdan:'#8fc4ff',celine:'#ffe9c4',lea:'#a6e0d2',ouvreuse:'#ffc98a',mamie:'#d8b8f0',barman:'#ffd0a0',voisin:'#c4dc9a',narr:'#ffd36a'};
+const NOMS={yvan:'Yvan',bogdan:'Bogdan',celine:'La dame à la tresse',lea:'La jeune femme',ouvreuse:'L’ouvreuse',mamie:'La dame âgée',barman:'Le barman',voisin:'Le voisin de la dame',bb:'Le fan de Big Bang Theory',hm:'Le fan de How I Met',vigile:'La sécurité',narr:''};
+const COUL={yvan:'#ff9dbb',bogdan:'#8fc4ff',celine:'#ffe9c4',lea:'#a6e0d2',ouvreuse:'#ffc98a',mamie:'#d8b8f0',barman:'#ffd0a0',voisin:'#c4dc9a',bb:'#9be0a4',hm:'#ffd060',vigile:'#c0c8e0',narr:'#ffd36a'};
 /* Dialogue à choix multiples : choose([[texte,valeur],...]) → valeur. V2 : liste en bas ; V1 : même liste, style classique */
 const choixEl=$('choix');choixEl.addEventListener('pointerdown',e=>e.stopPropagation());choixEl.addEventListener('click',e=>e.stopPropagation());
 function choose(opts){speech=null;placeSpeech();if(typeof TEST_CHOIX!=='undefined'&&TEST_CHOIX.length){const v=TEST_CHOIX.shift();return Promise.resolve(v===undefined?opts[0][1]:v)}
@@ -55,7 +55,7 @@ stage.addEventListener('contextmenu',e=>{e.preventDefault();onRight(e)});
 function onRight(e){if(skipFn){skipFn();return}if(busy||mode!=='play')return;const [px,py]=toScene(e);const h=hitSpot(px,py);if(!h)return;
   ouvrirRoue(h,e.clientX,e.clientY)}
 /* Roue des actions V2 (comme Low Kanta) : clic gauche = action évidente, clic droit (ou appui long) = roue, toutes les actions sur toute cible */
-const PERSOS=['bogdan','celine','lea','ouvreuse','mamie','barman','voisin'];
+const PERSOS=['bogdan','celine','lea','ouvreuse','mamie','barman','voisin','bb','hm','vigile'];
 const ROUE=[['ouvrir','🚪','Ouvrir'],['examiner','👁️','Examiner'],['prendre','✋','Prendre'],['utiliser','⚙️','Utiliser'],['parler','💬','Parler']];
 const ROUE_OBJ=ROUE,ROUE_PERSO=ROUE; // tuto
 const roueEl=$('roue');let roueFermee=0;

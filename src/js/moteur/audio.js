@@ -9,7 +9,7 @@ function tone(f,d,{type='square',vol=.12,at=0,f2,a=.01}={}){const x=ac();if(!x||
 let waterSrc=null;
 function water(on){const x=ac();if(!x)return;if(on){if(muted||waterSrc)return;const s=x.createBufferSource();s.buffer=noiseBuf(x,2);s.loop=true;const fl=x.createBiquadFilter();fl.type='bandpass';fl.frequency.value=420;fl.Q.value=.9;const g=x.createGain();g.gain.value=.035;s.connect(fl).connect(g).connect(x.destination);s.start();waterSrc={s,g}}
   else if(waterSrc){const w=waterSrc;waterSrc=null;w.g.gain.setTargetAtTime(0.0001,x.currentTime,.3);w.s.stop(x.currentTime+1.5)}}
-const VOIX={yvan:150,bogdan:115,celine:250,lea:320,ouvreuse:275,mamie:210,barman:125,voisin:165,narr:0};
+const VOIX={yvan:150,bogdan:115,celine:250,lea:320,ouvreuse:275,mamie:210,barman:125,voisin:165,bb:190,hm:205,vigile:105,narr:0};
 const SFX={
  pick:()=>{tone(660,.08,{type:'triangle',vol:.08});tone(990,.14,{type:'triangle',vol:.08,at:.07})},
  door:()=>noise(.3,{f:500,f2:200,vol:.12,a:.08}),
@@ -21,6 +21,11 @@ const SFX={
  sonnerie:()=>{[784,988,1175,784].forEach((f,i)=>tone(f,.6,{type:'sine',vol:.09,at:i*.28}))},
  filet:()=>noise(2.2,{type:'bandpass',f:1500,f2:2600,q:2.5,vol:.07,a:.2}),
  coups:()=>{for(let i=0;i<3;i++){noise(.16,{f:260,vol:.5,at:i*.8});tone(82,.22,{type:'triangle',f2:48,vol:.35,at:i*.8})}},
+ bravo:()=>{for(let i=0;i<70;i++)noise(.05,{type:'bandpass',f:900+Math.random()*1500,vol:.05+Math.random()*.09,at:Math.random()*3.4})},
+ coup:()=>{noise(.12,{f:420,vol:.4});tone(130,.1,{type:'triangle',f2:60,vol:.25})},
+ lancer:()=>noise(.5,{type:'bandpass',f:500,f2:1800,vol:.18,a:.1}),
+ plouf:()=>{noise(.6,{f:2200,f2:300,vol:.45});tone(300,.25,{type:'sine',f2:90,vol:.2})},
+ pleurs:()=>{for(let i=0;i<5;i++)tone(520,.38,{type:'triangle',f2:330,vol:.1,at:i*.45})},
  siege:()=>{noise(.35,{f:380,f2:160,vol:.3,a:.03});tone(170,.12,{type:'triangle',f2:90,vol:.12,at:.05})},
  voix:w=>{const f=VOIX[w];if(f)for(let i=0;i<4;i++)tone(f*(1+Math.random()*.25),.06,{type:'triangle',vol:.05,at:i*.085})}
 };

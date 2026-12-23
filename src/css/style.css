@@ -189,3 +189,4 @@ body.hd #title{font-family:'Limelight',serif;background:rgba(10,2,8,.25)}
 #app{max-width:max(340px,min(1280px,calc((100dvh - 130px)*2.2)))}
 body.hd #title{justify-content:flex-start;padding-top:2.5%;background:linear-gradient(rgba(10,2,8,.75),rgba(10,2,8,0) 55%)}body.hd #title br{display:none}
 @media (max-width:760px){#app{max-width:none}#dlg{height:142px}}
+#title{z-index:3}body.hd #title.carton{justify-content:center;padding-top:0;background:none}

@@ -84,7 +84,7 @@ function attendreBogdan(x){B.tx=x;B.but=true;return new Promise(f=>{const i=setI
 /* vue depuis nos places : Céline et sa fille juste devant */
 function drawVue(){salleVivante();drawPlateau();garde2();rh(0,111,W,33,'#2a0a0e');
   [[22,'s2'],[64,'s5'],[262,'s3'],[304,'s4']].forEach(([x,id])=>drawDos(id,x,112,1.6));
-  drawDos('lea',124,111,2.2);drawDos('celine',196,109,2.2);for(let x=-14;x<W;x+=72)siege2(x+3,136,66,20);if(S.f.manteau)drawManteau(160,123,1.2);if(noirK<.5)poussiere();noirSalle(.5)}
+  drawDos('lea',124,111,2.2);drawDos('celine',196,109,2.2);if(S.f.spectacle&&(celineRegard||(!busy&&t%900<150))){ovale2(196,119,8,8,'#c99c80');rh(190,119,10,6,'#dcae90');ctx.save();ctx.beginPath();ctx.rect(170,80,52,43);ctx.clip();drawBuste('celine',196,108,{g:0,s:celineRegard});ctx.restore()}for(let x=-14;x<W;x+=72)siege2(x+3,136,66,20);if(S.f.manteau)drawManteau(160,123,1.2);if(noirK<.5)poussiere();noirSalle(.5)}
 ROOMS.vue={walk:[0,320,0,144],draw:drawVue,spots:()=>[
   {id:'lustre',name:'le lustre',r:[136,0,48,36],w:[0,0],examiner:LUSTRE},{id:'rideau',name:S.f.spectacle?'la pièce':'le rideau',r:[100,37,120,48],w:[0,0],examiner:RIDEAU},{id:'surtitres',name:S.f.spectacle?'la pièce':'les surtitres',r:[143,57,34,11],w:[0,0],examiner:SURT},
   {id:'loges',name:'les balcons',r:[0,14,80,62],w:[0,0],examiner:()=>say('yvan',TX('vue.balcons',"Les balcons se remplissent."))},

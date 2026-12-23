@@ -21,12 +21,15 @@ function peindreCouloir(){
   // cadres
   [[70,46],[204,46]].forEach(([x,y],i)=>{panneau2(x,y,15,20,'#c99a45','#fff0b0','#6a4218');bandes2(x+2,y+2,11,16,i?['#2a3a5a','#4a5a7a']:['#7a2a2a','#a85a3a']);ovale2(x+7.5,y+9,3,4,'#f0d8a0')})}
 const LC=[[134,58],[212,30],[76,30]];
-function drawCouloir(){fond('couloir',()=>{peindreCouloir();LC.forEach(([x,y])=>applique(x,y))});halo(LC,'rgba(255,170,90,.28)');halo([[265,72]],'rgba(255,170,70,.30)',52);drawFace('s5',136,128)}
+function drawCouloir(){fond('couloir',()=>{peindreCouloir();LC.forEach(([x,y])=>applique(x,y))});halo(LC,'rgba(255,170,90,.28)');halo([[265,72]],'rgba(255,170,70,.30)',52);if(!enEntracte())drawFace('s5',136,128);else{drawFace('bogdan',84,130);drawFace('lea',178,128);drawFace('celine',152,129);drawFace('s4',246,127);drawFace('s3',282,128)}}
 ROOMS.couloir={marche:1,walk:[12,308,130,141],draw:drawCouloir,spots:()=>[
-  {id:'salle',name:'retourner à nos places',r:[16,16,48,96],w:[40,130],exit:()=>go('places',122,60),ouvrir:()=>go('places',122,60),utiliser:()=>go('places',122,60)},
+  {id:'salle',name:'retourner à nos places',r:[16,16,48,96],w:[40,130],exit:versSalle,ouvrir:versSalle,utiliser:versSalle},
   {id:'toilettes',name:'les toilettes',r:[84,28,44,84],w:[106,130],exit:()=>say('yvan',TX('couloir.toilettes',"Pas besoin pour l'instant.")),ouvrir:()=>say('yvan',TX('couloir.toilettes',"Pas besoin pour l'instant."))},
   {id:'escalier',name:'l’escalier',r:[146,20,52,92],w:[172,130],exit:()=>say('yvan',TX('couloir.escalier',"Je ne vais pas redescendre, le spectacle va commencer.")),utiliser:()=>say('yvan',TX('couloir.escalier',"Je ne vais pas redescendre, le spectacle va commencer."))},
   {id:'poubelle',name:'la poubelle',r:[199,86,23,31],w:[211,130],click:fouillerPoubelle,ouvrir:fouillerPoubelle,prendre:fouillerPoubelle,utiliser:fouillerPoubelle,examiner:()=>say('yvan',TX('poubelle.ex',"Une poubelle en laiton. Même les poubelles sont chics, ici."))},
+  {id:'bogdan',name:'Bogdan',vis:enEntracte,r:[73,72,22,59],w:[108,138],examiner:()=>say('yvan',TX('entracte.bogdan',"Bogdan a l'air conquis.")),parler:bogdanChansons},
+  {id:'celine',name:'la dame à la tresse',vis:enEntracte,r:[140,71,23,59],w:[124,138],examiner:()=>say('yvan',TX('entracte.celine',"C'est elle qui se retournait pendant la pièce.")),parler:TIMIDE,utiliser:TIMIDE},
+  {id:'lea',name:'la jeune femme',vis:enEntracte,r:[166,70,23,59],w:[204,138],examiner:()=>say('yvan',TX('entracte.leaex',"Elle est venue avec sa mère.")),parler:PLUTOTMERE,utiliser:PLUTOTMERE},
   {id:'bar',name:'le bar',r:[223,12,86,100],w:[265,130],exit:()=>go('bar',34,138),utiliser:()=>go('bar',34,138)}]};
 function peindreBar(){
   bandes2(0,0,W,112,['#5a2014','#7a2e1c','#8e3a22','#96422a','#843a24','#6a2c1c']);for(let x=6;x<W;x+=12)for(let y=18;y<84;y+=12)rh(x+((y/12|0)%2)*6,y,1.5,3,'rgba(255,200,110,.16)');
@@ -61,10 +64,10 @@ ROOMS.bar={marche:1,walk:[16,306,134,142],draw:drawBar,spots:()=>[
   {id:'bouteilles',name:'les bouteilles',r:[72,34,152,48],w:[120,138],examiner:()=>say('yvan',TX('bar.bouteilles',"Il y a du choix."))},
   {id:'comptoir',name:'le comptoir',r:[58,84,188,40],w:[184,138],examiner:()=>say('yvan',TX('bar.comptoir',"Un grand comptoir en bois et en laiton.")),utiliser:commander},
   {id:'barman',name:'le barman',r:[142,64,28,30],w:[184,138],examiner:()=>say('yvan',TX('bar.barman',"Le barman. On peut lui commander une boisson.")),parler:commander,utiliser:commander,with:{pieces:commander}},
-  {id:'balcon',name:'sortir sur le balcon',r:[254,12,62,102],w:[285,134],exit:()=>go('balcon',262,141),ouvrir:()=>go('balcon',262,141),utiliser:()=>go('balcon',262,141)}]};
+  {id:'balcon',name:'sortir sur le balcon',r:[254,12,62,102],w:[285,134],exit:versBalcon,ouvrir:versBalcon,utiliser:versBalcon}]};
 function balustrade(){rh(0,117,W,3.5,'#cdbb92');rh(0,117,W,.5,'#fff0c8');rh(0,120,W,1,'#6a5a3c');for(let x=4;x<W;x+=9){ovale2(x+2,128,2.6,4.5,'#a89468');rh(x+.5,121,3,2.5,'#c4b284');rh(x+.5,133,3,2,'#c4b284');rh(x+.3,124,.7,8,'#e8d8a8')}for(let x=70;x<280;x+=70)panneau2(x,116,10,20,'#bca87c','#f0e0b4','#6a5a3c');rh(0,135,W,2,'#b4a278');bandes2(0,137,W,7,['#6a5e4a','#544a3a','#3e362a']);
   panneau2(292,20,28,124,'#8a7448','#e8d6a0','#4a3a20');bandes2(297,28,23,116,['#ffd890','#f0b458','#d08a38','#a8642a']);rh(308,28,1,116,'#7a5222');[60,92].forEach(y=>rh(297,y,23,1,'#7a5222'));rh(305,84,1.5,7,'#fff0b0')}
-function drawBalcon(){drawPlace();fond('balustrade',balustrade);halo([[308,90]],'rgba(255,190,90,.25)',48)}
+function drawBalcon(){drawPlace();fond('balustrade',balustrade);drawBagarre();halo([[308,90]],'rgba(255,190,90,.25)',48)}
 const VOIR=(id,name,r,cle,txt)=>({id,name,r,w:[r[0]+r[2]/2,141],examiner:()=>say('yvan',txt)});
 ROOMS.balcon={marche:1,walk:[12,284,140,142],draw:drawBalcon,spots:()=>[
   VOIR('theatre','le théâtre d’en face',[102,34,116,62],'balcon.theatre',TX('balcon.theatre',"Un autre théâtre, juste en face.")),
@@ -73,4 +76,8 @@ ROOMS.balcon={marche:1,walk:[12,284,140,142],draw:drawBalcon,spots:()=>[
   VOIR('bus','le bus',[20,84,42,20],'balcon.bus',TX('balcon.bus',"Un bus qui passe.")),
   VOIR('colonne','la colonne',[146,18,28,92],'balcon.colonne',TX('balcon.colonne',"La colonne de la place du Châtelet, avec sa statue dorée.")),
   VOIR('guirlandes','les guirlandes',[62,98,82,16],'balcon.guirlandes',TX('balcon.guirlandes',"Les guirlandes de Noël. C'est joli d'ici.")),
+  {id:'vigile',name:'l’agent de sécurité',vis:enEntracte,r:[76,80,24,60],w:[112,141],examiner:()=>say('yvan',TX('bagarre.vex',"Il a l'air très gêné.")),parler:()=>say('vigile',S.f.tBagarre?TX('bagarre.v2',"Encore merci. Mais... c'était quoi, dans la bouteille ?"):TX('bagarre.v1',"Je ne sais plus quoi faire. Personne ne rentre tant que ça dure.")),with:{pleine:()=>say('yvan',TX('bagarre.vnon',"Non, le pauvre, il n'a rien fait."))}},
+  {id:'bb',name:'le fan de Big Bang Theory',vis:enEntracte,r:[126,80,29,60],w:[226,141],examiner:()=>say('yvan',S.f.tBagarre?TX('bagarre.bb3',"Il est calmé."):TX('bagarre.bbex',"Lui, il défend The Big Bang Theory.")),parler:()=>say('bb',S.f.tBagarre?TX('bagarre.bb2',"Bazinga."):TX('bagarre.1',"The Big Bang Theory, c'est la meilleure série !")),with:{pleine:JETER_BB}},
+  {id:'hm',name:'le fan de How I Met',vis:()=>enEntracte()&&!S.f.tBagarre,r:[158,80,30,60],w:[236,141],examiner:()=>say('yvan',TX('bagarre.hmex',"Lui, il défend How I Met Your Mother.")),parler:()=>say('hm',TX('bagarre.2',"N'importe quoi ! La meilleure, c'est How I Met Your Mother !")),with:{pleine:jeterHM}},
   {id:'rentrer',name:'rentrer au bar',r:[290,18,30,126],w:[282,141],exit:()=>go('bar',285,136),ouvrir:()=>go('bar',285,136),utiliser:()=>go('bar',285,136)}]};
+async function versBalcon(){await go('balcon',262,141);if(S.f.entracte)await decouvrirBagarre()}

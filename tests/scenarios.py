@@ -7,7 +7,7 @@ def v(n,c):R.append(bool(c));print(('ok    ' if c else 'ÉCHEC ')+n)
 async def main():
   async with async_playwright() as p:
     nav=await p.chromium.launch()
-    for nom,(w,h) in {'bureau':(1280,800),'mobile':(390,800)}.items():
+    async def parcours(nom,w,h):
       pg=await nav.new_page(viewport={'width':w,'height':h});err=[];pg.on('pageerror',lambda e:err.append(str(e)));pg.on('console',lambda m:err.append(m.text) if m.type=='error' and 'ERR_' not in m.text and 'Failed to load' not in m.text else None)
       await pg.goto(U,wait_until='domcontentloaded');await pg.evaluate('window.SANS_TUTO=true')
       async def cap(n):
@@ -33,10 +33,20 @@ async def main():
       await salle('places');await clic(20,50);await libre();await pg.click('#inv .slot:nth-child(2)');await clic(20,50);await libre();v(nom+' : Yvan garde son fascicule',await pg.evaluate("S.f.sansProg&&S.inv.includes('fascicule')&&lastSay.text.includes('souvenir')"))
       await salle('couloir');await pg.wait_for_timeout(200);await cap('12poubelle');await clic(211,105);await libre();v(nom+' : programme trouvé',await pg.evaluate("S.inv.includes('programme')"))
       await salle('places');await clic(20,50);await libre();v(nom+' : bouteille reçue',await pg.evaluate("S.inv.includes('bouteille')&&!S.inv.includes('programme')"))
-      await clic(182,45);await pg.wait_for_function("cacheK===1",timeout=15000);await pg.wait_for_timeout(300);await cap('13cache');await pg.wait_for_function("S.f.noir",timeout=25000);await pg.wait_for_timeout(1700);await cap('14noir');await pg.wait_for_function("rideauK>.4",timeout=15000);await cap('15rideau');await libre();await pg.wait_for_timeout(600);await cap('16piece')
-      v(nom+' : bouteille rendue, la pièce commence',await pg.evaluate("S.f.spectacle&&S.f.tBogdan&&S.inv.includes('pleine')&&S.room==='vue'"));await clic(160,140);await pg.wait_for_function("S.room==='places'&&!busy");await clic(295,60);await libre();v(nom+' : on ne sort plus',await pg.evaluate("S.room==='places'"));await cap('17placesnoir')
+      await clic(182,45);await pg.wait_for_function("cacheK===1",timeout=15000);await pg.wait_for_timeout(300);await cap('13cache');await pg.wait_for_function("S.f.noir",timeout=25000);await pg.wait_for_timeout(1700);await cap('14noir');await pg.wait_for_function("rideauK>.4",timeout=15000);await cap('15rideau')
+      await pg.wait_for_function("celineRegard===1",timeout=25000);await pg.wait_for_timeout(500);await cap('16regard');v(nom+' : bouteille gardée, Céline se retourne',await pg.evaluate("S.f.spectacle&&S.inv.includes('pleine')"))
+      await pg.click('#skipBtn');await pg.wait_for_function("S.f.entracte",timeout=25000);await libre();await pg.wait_for_timeout(200);await cap('18entracte');v(nom+' : entracte dans le couloir',await pg.evaluate("S.room==='couloir'&&lastSay.text.includes('plus jeune')"))
+      await clic(152,90);await libre();v(nom+' : trop timide',await pg.evaluate("lastSay.text.includes('timide')"));await clic(178,85);await libre();v(nom+' : plutôt la mère',await pg.evaluate("lastSay.text.includes('sa mère')"))
+      await clic(30,60);await libre();v(nom+' : porte fermée pendant la bagarre',await pg.evaluate("S.room==='couloir'"))
+      await pg.evaluate("S.room='bar';P.x=P.tx=240;P.y=P.ty=136");await clic(285,60);await pg.wait_for_function("S.f.vuBagarre&&!busy",timeout=25000);await cap('19bagarre')
+      async def bout():await pg.click('#inv .slot:nth-child(3)')
+      await bout();await clic(143,105);await libre();v(nom+' : pas sur le fan de Big Bang',await pg.evaluate("lastSay.text.includes('dégoûtant')&&S.inv.includes('pleine')"))
+      if not await pg.evaluate("pending==='pleine'"):await bout()
+      await clic(172,105);await pg.wait_for_function("pleurs===1",timeout=20000);await pg.wait_for_timeout(500);await cap('20pleurs');await libre();v(nom+' : il part en pleurant, bagarre finie',await pg.evaluate("S.f.tBagarre&&!S.inv.includes('pleine')"))
+      await pg.evaluate("S.room='couloir';P.x=P.tx=60;P.y=P.ty=132");await clic(30,60);await pg.wait_for_function("S.room==='regard'&&regardK===2",timeout=60000);await pg.wait_for_timeout(500);await cap('21rougit');await pg.wait_for_function("S.room==='marches'&&marcheT>55",timeout=30000);await cap('22marches');await pg.wait_for_function("S.f.fin&&!busy",timeout=40000);v(nom+' : fin du chapitre 1',await pg.evaluate("S.room==='marches'"))
       v(nom+' : pas de défilement horizontal',await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"))
-      await pg.reload(wait_until='domcontentloaded');await pg.click('#mCont');await pg.wait_for_timeout(200);v(nom+' : la partie reprend',await pg.evaluate("mode==='play'&&S.room==='places'"));v(nom+' : aucune erreur',not err);print(*err[:3]);await pg.close()
+      await pg.reload(wait_until='domcontentloaded');await pg.click('#mCont');await pg.wait_for_timeout(200);v(nom+' : la partie reprend',await pg.evaluate("mode==='play'&&S.room==='marches'"));v(nom+' : aucune erreur',not err);print(*err[:3]);await pg.close()
+    await asyncio.gather(parcours('bureau',1280,800),parcours('mobile',390,800))
     await nav.close()
   print(sum(R),'/',len(R),'vérifications');sys.exit(0 if all(R) else 1)
 asyncio.run(main())

@@ -2,10 +2,13 @@
 const FICHES={
  yvan:{peau:'#e2ad84',ch:'#35302f',gris:'#a7a2a0',coif:'ebouriffe',yeux:'#3a2418',haut:'#5c2038',tee:'#ece9e4',style:'sweat',bas:'#2b3040',chauss:'#e6e2da',barbe:.16,chaine:1},
  bogdan:{peau:'#efc19c',ch:'#3b281d',coif:'court',lunettes:1,yeux:'#4a3222',haut:'#28405e',tee:'#dfe3e8',style:'col',bas:'#3a3632',chauss:'#33241a',barbe:.28},
- celine:{peau:'#f0c2a4',ch:'#2e1e1a',coif:'tresse',yeux:'#6f7f68',haut:'#efeae2',style:'v',sourire:1,taches:1,chaine:1,cils:1,levres:'#c8686c'},
+ celine:{peau:'#f0c2a4',ch:'#2e1e1a',coif:'tresse',yeux:'#6f7f68',haut:'#efeae2',style:'v',bas:'#262c3c',chauss:'#e6e0d4',sourire:1,taches:1,chaine:1,cils:1,levres:'#c8686c'},
  lea:{peau:'#f3c9ac',ch:'#3a2620',coif:'long',yeux:'#6f7f68',haut:'#6f8f8a',style:'rond',cils:1,sourire:1,taches:1,levres:'#cc6c70',jeune:1}, // 23 ans, sa mère en plus jeune et plus fine
  mamie:{peau:'#efcdb4',ch:'#e6e2de',coif:'boucle',yeux:'#56708a',haut:'#7a5a8c',style:'rond',lunettes:1,rides:1,perles:1,levres:'#b8606a',sourire:1},
  voisin:{peau:'#e8b896',ch:'#6e5038',coif:'court',yeux:'#46607a',haut:'#4a5a34',tee:'#e8e0cc',style:'col',barbe:.4,moustache:1},
+ bb:{peau:'#ecc09c',ch:'#7a4a26',coif:'court',yeux:'#3a5a3a',haut:'#3f8a4a',tee:'#3f8a4a',style:'rond',bas:'#4a5470',chauss:'#e0ddd6'},
+ hm:{peau:'#e6b48e',ch:'#1e1816',coif:'ebouriffe',gris:'#3a302c',yeux:'#2e2018',haut:'#d8a22e',tee:'#f4f0e4',style:'sweat',bas:'#2a3450',chauss:'#b83a34'},
+ vigile:{peau:'#c89268',ch:'#1a1514',coif:'court',yeux:'#2a1a12',haut:'#1c1e26',tee:'#f0ece4',style:'gilet',bas:'#1c1e26',chauss:'#0e0c10',barbe:.4},
  barman:{peau:'#d9a27a',ch:'#241a16',coif:'court',yeux:'#2e1e14',haut:'#f0ebe0',tee:'#f0ebe0',style:'gilet',moustache:1},
  ouvreuse:{peau:'#efc79c',ch:'#17131a',coif:'chignon',yeux:'#241812',haut:'#25222c',tee:'#f2eee8',style:'uniforme',bas:'#25222c',chauss:'#120e14',levres:'#b8404c'},
  s1:{peau:'#e9bd9c',ch:'#c9c4bc',coif:'carre',yeux:'#567',haut:'#2a2430',style:'rond',cils:1},
@@ -16,21 +19,25 @@ const FICHES={
 const MARCHE_N=8;
 const reflet=c=>{const n=parseInt(c.slice(1),16);return '#'+[n>>16,(n>>8)&255,n&255].map(v=>Math.min(255,Math.round(v*1.35+10)).toString(16).padStart(2,'0')).join('')};
 /* ---- profil, tourné vers la droite, pieds en (0,0), ~57 de haut ---- */
-function profil(p,f){const ph=f/MARCHE_N*Math.PI*2,marche=f>=0,o=k=>mixe(k,.8);
+function profil(p,f,q){p={bas:'#2c2a34',chauss:'#1a1416',...p};const ph=f/MARCHE_N*Math.PI*2,marche=f>=0,o=k=>mixe(k,.8);
   const reb=marche&&Math.abs(Math.sin(ph))>.7?1:0,hy=-25+reb;
   const jambe=(q,som)=>{const a1=marche?Math.sin(q)*.55:0,leve=marche?Math.max(0,-Math.cos(q)):0,a2=a1-leve*.7,c=som?o(p.bas):p.bas;
     const [kx,ky]=seg(0,hy,12,a1,6,c),[ax,ay]=seg(kx,ky,10,a2,4.5,c);const py=Math.min(-3,d2(ay))-(leve>.4?1:0);
     rh(d2(ax-2.5),py,7.5,3,som?o(p.chauss):p.chauss);rh(d2(ax-2.5),py+2.5,7.5,.5,'#1a1210')};
   const bras=(a,som)=>{const c=som?o(p.haut):mixe(p.haut,1.08);const [ex,ey]=seg(0,hy-15,8,a,4.5,c),[mx,my]=seg(ex,ey,7,a*.6+.15,4,c);ovale2(d2(mx),d2(my)+1,1.8,1.8,som?o(p.peau):p.peau)};
-  bras(marche?Math.sin(ph)*.55:-.08,1);jambe(ph+Math.PI,1);jambe(ph,0);
+  if(p.coif==='tresse')for(let i=0;i<7;i++)ovale2(-6-i*.25,hy-22+i*2.6,2,1.7,i%2?p.ch:reflet(p.ch));
+  const poing=(a,som)=>{const c=som?o(p.haut):mixe(p.haut,1.08),[ex,ey]=seg(0,hy-15,6,a*.55,4.5,c),[mx,my]=seg(ex,ey,8,a,4,c);ovale2(d2(mx),d2(my),2.3,2.3,som?o(p.peau):p.peau)};
+  if(q!==undefined)poing([1.3,1.9,1.5,2.1][q],1);else bras(marche?Math.sin(ph)*.55:-.08,1);jambe(ph+Math.PI,1);jambe(ph,0);
   rh(-5,hy-17,10,18,p.haut);rh(-5.5,hy-15,1,14,p.haut);rh(4.5,hy-14,1,11,p.haut);rh(-5.5,hy-15,3,16,o(p.haut));rh(-5,hy-1,10,1.5,o(p.haut));
   if(p.style==='sweat'){rh(-7,hy-18,6,5,o(p.haut));rh(3.5,hy-16,1.5,5,p.tee)}
-  bras(marche?-Math.sin(ph)*.6:.05,0);
+  if(q!==undefined)poing([2.1,1.4,1.8,1.2][q],0);else bras(marche?-Math.sin(ph)*.6:.05,0);
   const T=hy-24;rh(-2,hy-20,4.5,4,o(p.peau));ovale2(.5,T,5.5,6.5,p.peau);rh(5.5,T,1.5,2,p.peau);rh(4,T+3.5,2,1,mixe(p.peau,.7));
   rh(3,T-1.5,1.5,1.5,'#fff');rh(3.5,T-1.5,1,1.5,p.yeux);rh(2.5,T-3.5,3,.5,p.ch);
   if(p.barbe){ctx.globalAlpha=p.barbe*1.6;rh(0,T+3,5,3.5,p.ch);ctx.globalAlpha=1}
   ovale2(-2.5,T-2.5,4.5,5.5,p.ch);rh(-6.5,T-2,3.5,5,p.ch);rh(-2,T-7.5,6.5,3,p.ch);rh(-1.5,T-.5,2,2.5,mixe(p.peau,.88));
   rh(-3,T-7,4,.5,mixe(p.ch,1.3));if(p.lunettes){rh(-1,T-2,3,.5,'#1c1a20');rh(2,T-3,3.5,.5,'#1c1a20');rh(2,T+.5,3.5,.5,'#1c1a20');rh(2,T-3,.5,4,'#1c1a20');rh(5,T-3,.5,4,'#1c1a20')}
+  if(p.coif==='long'||p.coif==='carre'){const l=p.coif==='long'?17:9;rh(-7,T-3,5.5,l,p.ch);rh(-6,T-2,.5,l-2,reflet(p.ch));rh(-4,T-1,.5,l-3,mixe(p.ch,.7))}
+  if(p.coif==='boucle')[[-6,-5],[-7,-1],[-3,-7.5],[1,-7],[-6,2],[-3,-3]].forEach(([a,b],i)=>ovale2(a,T+b,2.8,2.5,i%2?p.ch:mixe(p.ch,.88)));
   if(p.coif==='chignon'){ovale2(-7.5,T-3.5,2.8,2.8,p.ch);ovale2(-8,T-4.5,1,.8,reflet(p.ch));rh(3,T-6,2.5,1.5,p.ch);rh(4,T+3.5,2,1,p.levres);rh(2.5,T-2,2.5,.5,'#17131a')}
   if(p.style==='uniforme'){rh(-1,hy-18,5.5,2.5,'#b8202c');rh(3,hy-16,1.5,5,'#d83a44');rh(1.5,hy-11,2.5,1,'#e0b850')}
   if(p.coif==='ebouriffe'){rh(3,T-6,3,1.5,p.ch);rh(-7,T-5,1.5,1.5,p.ch);rh(-3,T-8.5,2,1,p.ch);for(let i=0;i<16;i++)rh(d2(-6+rnd(i)*8.5),d2(T-7.5+rnd(i+40)*(rnd(i)>.55?2.5:7)),.5,1.5,p.gris)}}
@@ -69,6 +76,7 @@ function buste(p,o){p={tee:'#d8d2c8',...p};const S0=mixe(p.peau,.82),S1=mixe(p.p
   ovale2(-11.5*j,1,2,3.5,p.peau);ovale2(11.5*j,1,2,3.5,S0);
   const rx=11*j;ovale2(0,-1,rx,13,S0);ovale2(0,5,9*j,9.5,S0);ovale2(-1,-1.5,rx-1.5,12.5,p.peau);ovale2(-.8,4.5,8*j,9,p.peau);ovale2(-4,-6.5,4,2,S1);
   ctx.globalAlpha=.2;ovale2(-6,5,2.5,1.5,'#e8705c');ovale2(5.5,5,2.5,1.5,'#d8604c');ctx.globalAlpha=1;
+  if(o.r){ctx.globalAlpha=.38;ovale2(-6,4.5,3.8,2.6,'#ee4a40');ovale2(5.5,4.5,3.8,2.6,'#e23e36');ctx.globalAlpha=.25;ovale2(0,3,8,2,'#ee4a40');ctx.globalAlpha=1}
   if(p.taches)for(let i=0;i<30;i++)rh(d2(-8+rnd(i+2)*16),d2(1.5+rnd(i+50)*4.5),.5,.5,mixe(p.peau,.86));
   if(p.barbe){ctx.globalAlpha=p.barbe;for(let k=6;k<14;k+=.5){const w=d2(8.8*Math.sqrt(Math.max(0,1-(k-5)*(k-5)/85)));rh(-w,k,2*w,.5,ch)}rh(-4,6,8,1.5,ch);ctx.globalAlpha=1}
   // yeux
@@ -81,7 +89,7 @@ function buste(p,o){p={tee:'#d8d2c8',...p};const S0=mixe(p.peau,.82),S1=mixe(p.p
   rh(1,-1,.5,5,S0);rh(-1,-1,1,4.5,S1);rh(-2,4.5,4.5,.5,mixe(p.peau,.68));rh(-1,3.5,1.5,.5,S1);
   const lv=p.levres||mixe(p.peau,.72);
   if(o.m===1){rh(-3,7.5,6,3,'#4a1418');rh(-2.5,7.5,5,1,'#f4ece4');rh(-3,10.5,6,.5,lv)}else if(o.m===2){rh(-2.5,8,5,1.5,'#4a1418');rh(-2.5,9.5,5,.5,lv)}
-  else{rh(-3.5,8.5,7,.5,mixe(p.peau,.5));rh(-4,8,.5,.5,mixe(p.peau,.55));rh(3.5,8,.5,.5,mixe(p.peau,.55));rh(-3,9,6,1,lv);if(p.sourire||o.s){rh(-4.5,8,1,.5,mixe(p.peau,.5));rh(3.5,8,1,.5,mixe(p.peau,.5));rh(-5.5,7,.5,1,S0);rh(5,7,.5,1,S0)}}
+  else{rh(-3.5,8.5,7,.5,mixe(p.peau,.5));rh(-4,8,.5,.5,mixe(p.peau,.55));rh(3.5,8,.5,.5,mixe(p.peau,.55));rh(-3,9,6,1,lv);if(o.s){rh(-5,7.5,1,.5,mixe(p.peau,.5));rh(4,7.5,1,.5,mixe(p.peau,.5));rh(-4,8.5,8,.5,'#fff4ec')}if((p.sourire&&!o.n)||o.s){rh(-4.5,8,1,.5,mixe(p.peau,.5));rh(3.5,8,1,.5,mixe(p.peau,.5));rh(-5.5,7,.5,1,S0);rh(5,7,.5,1,S0)}}
   // cheveux devant
   if(p.coif==='ebouriffe'){ovale2(0,-10,12,7,so);ovale2(-.5,-11,11.5,6.5,ch);rh(-12,-9,3,9,ch);rh(9.5,-9,3,10,so);
     [[-9,5],[-6.5,6.5],[-4,4.5],[-1,7],[2,5],[4.5,6.5],[7.5,5]].forEach(([a,l],i)=>{for(let k=0;k<l;k+=.5)rh(d2(a+k*.35*(i%2?1:-.4)),-10+k,d2(3-k*.35),.5,ch)});
@@ -96,8 +104,8 @@ function buste(p,o){p={tee:'#d8d2c8',...p};const S0=mixe(p.peau,.82),S1=mixe(p.p
   if(p.coif==='long'||p.coif==='carre'){for(let k=0;k<11;k+=.5){const y=-15+k,w=12.5*j*Math.sqrt(Math.max(0,1-Math.pow((y+1)/15,2))),c=Math.pow(k/11,1.6)*9;rh(-d2(w),y,d2(w-c)+.5,.5,ch);rh(d2(c),y,d2(w-c),.5,ch)}
     const L=p.coif==='long'?32:14;rh(d2(-13.5*j),-5,3.5,L,ch);rh(d2(10*j),-5,3.5,L,so);rh(d2(-12.5*j),-4,.5,L-2,cl);rh(d2(-10.5*j),-3,.5,L-4,so);rh(d2(11.5*j),-3,.5,L-4,ch);rh(-7,-12.5,5,.5,cl);rh(2,-13,4,.5,cl);rh(-.5,-15,.5,4,mixe(p.peau,.8))}}
 function drawBuste(id,x,y,o={}){const n=id.charCodeAt(0)*7+id.length*31+id.charCodeAt(1)*3,b=o.b??((t+n*13)%(190+n%60)<7?1:0),parle=speech&&speech.who===id&&speech.n<speech.text.length;
-  const m=parle?[1,0,2,0][(t>>2)%4]:0,g=o.g||0,s=o.s?1:0,d=o.d?1:0,re=Math.sin((t+n*9)/46)>.55?.5:0;
-  sprite([id,b,m,g,s,d].join('_'),26,22,52,72,()=>buste(FICHES[id],{b,m,g,s,d}),x,y+re)}
+  const m=parle?[1,0,2,0][(t>>2)%4]:0,g=o.g||0,s=o.s?1:0,d=o.d?1:0,rr=o.r?1:0,nn=o.n?1:0,re=Math.sin((t+n*9)/46)>.55?.5:0;
+  sprite([id,b,m,g,s,d,rr,nn].join('_'),26,22,52,72,()=>buste(FICHES[id],{b,m,g,s,d,r:rr,n:nn}),x,y+re)}
 /* ---- debout de face, pieds en (0,0) ---- */
 function deface(p,o){const bas=p.bas||'#2c2a34',hs=mixe(p.haut,.75),hl=mixe(p.haut,1.12),S0=mixe(p.peau,.82),ch=p.ch,T=-50;
   if(p.coif==='long'||p.coif==='carre'){const l=p.coif==='long'?15:8;ovale2(0,T-1,6.8,7.2,mixe(ch,.75));rh(-6.8,T,13.6,l,mixe(ch,.8))}
@@ -117,6 +125,8 @@ function deface(p,o){const bas=p.bas||'#2c2a34',hs=mixe(p.haut,.75),hl=mixe(p.ha
   if(o.m)rh(-1.5,T+3.5,3,1.5,'#4a1418');else rh(-1.5,T+3.5,3,.5,p.levres||mixe(p.peau,.55));
   ovale2(0,T-5,5.9,3,ch);rh(-6,T-5,1.5,4,ch);rh(4.5,T-5,1.5,4,mixe(ch,.8));rh(-3,T-7,4,.5,reflet(ch));
   if(p.coif==='ebouriffe'){ovale2(-3,T-7.5,2.5,1.5,ch);ovale2(2.5,T-8,2.5,1.5,ch);rh(-3.5,T-3,2,1,ch);rh(1,T-3,2,1,ch);for(let i=0;i<14;i++)rh(d2(-5+rnd(i)*10),d2(T-8.5+rnd(i+90)*4),.5,1,p.gris)}
+  if(p.coif==='tresse'){for(let i=0;i<8;i++)ovale2(-6-(i>1?.6:0),T+4+i*2.4,1.9,1.6,i%2?ch:reflet(ch));rh(5,T-2,.5,8,ch)}
+  if(p.coif==='boucle')[[-5,-5],[-2,-7.5],[2,-7.5],[5,-5],[-6.5,-1],[6.5,-1]].forEach(([a,b],i)=>ovale2(a,T+b,2.6,2.4,i%2?ch:mixe(ch,.9)));
   if(p.coif==='chignon')ovale2(0,T-9,2.6,2.2,ch);
   if(p.coif==='long'||p.coif==='carre'){const l=p.coif==='long'?14:7;rh(-6.8,T-4,2,l,ch);rh(4.8,T-4,2,l,mixe(ch,.85))}}
 function drawFace(id,x,y,o={}){const n=id.charCodeAt(0)*7+id.length*31+id.charCodeAt(1)*3,b=(t+n*13)%(190+n%60)<7?1:0,m=speech&&speech.who===id&&speech.n<speech.text.length?(t>>3)%2:0;
