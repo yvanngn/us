@@ -16,9 +16,11 @@ Après une heure et demie, entracte (Céline s'est souvent retournée vers Yvan)
 | Léa, fille de Céline | 23 ans, sa mère en plus jeune et plus fine |
 | L'ouvreuse | dame asiatique, place les spectateurs et donne le fascicule |
 | Dame âgée | voisine d'Yvan, regarde son téléphone de temps en temps |
-| Voisin de la dame | n'a pas eu le programme ; apparence provisoire |
+| Ami de la dame âgée | n'a pas eu le programme ; apparence provisoire |
 | Deux jeunes, agent de sécurité | bagarre du balcon à l'entracte ; apparences inventées |
 | Barman | apparence provisoire |
+
+**Places au dernier rang, vues de dos, de gauche à droite** : l'ami de la dame, la dame âgée, Yvan, Bogdan, siège vide. De face, c'est l'inverse.
 
 ## Questions en suspens
 - ❓ Chapitre 2 : comment Yvan et Céline se rencontrent-ils ? Qui joue-t-on ?

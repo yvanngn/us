@@ -48,8 +48,8 @@ function garde2(){for(let x=0;x<W;x+=40)rh(x+18,92,1,14,'#6a1c1a');[[93,1.5],[98
 function siege2(x,y,w,h){for(let k=0;k<h;k+=.5){const a=k<4?d2(4-Math.sqrt(16-(4-k)*(4-k))):0;rh(x+a,y+k,w-2*a,.5,k<1?'#c8983e':'#7a1420')}
   rh(x+1.5,y+3,w-3,h-3,'#8e1a28');rh(x+1.5,y+3,1,h-3,'#b83040');rh(x+w-3,y+3,1.5,h-3,'#560c16');rh(x+w/2-3,y+5,6,2.5,'#c99a45');rh(x+w/2-2,y+5.5,4,1.5,'#5a3812')}
 /* rangs de l'arrivée : Céline et sa fille au rang de devant, nos deux sièges au dernier rang */
-const RANG0=[[34,'s3'],[70,'s4'],[106,'s1'],[142,'lea'],[178,'celine'],[214,'s2'],[250,'s5'],[286,'s3']],RANG1=[[16,'s1'],[52,'s2'],[88,'s3'],[124,'s5'],[160,'s4'],[196,'s1'],[232,'s4'],[268,'s2']],RANG2=[[34,'s4'],[70,'s5'],[214,'mamie'],[250,'s3'],[286,'s1']];
-const PL_BOGDAN=142,PL_YVAN=178;
+const RANG0=[[34,'s3'],[70,'s4'],[106,'s1'],[142,'lea'],[178,'celine'],[214,'s2'],[250,'s5'],[286,'s3']],RANG1=[[16,'s1'],[52,'s2'],[88,'s3'],[124,'s5'],[160,'s4'],[196,'s1'],[232,'s4'],[268,'s2']],RANG2=[[34,'s4'],[70,'voisin'],[106,'mamie'],[286,'s3']]; // Yvan 142, Bogdan 178, personne à côté de Bogdan
+const PL_BOGDAN=178,PL_YVAN=142;
 function drawArrivee(){salleVivante();garde2();rh(0,101,W,43,'#2a0a0e');
   RANG0.forEach(([x,id],i)=>drawDos(id,x,91+(Math.sin(t/55+i*3)>.7?.5:0)));for(let x=-20;x<W;x+=36)siege2(x+1,99,34,14);
   RANG1.forEach(([x,id],i)=>drawDos(id,x,102+(Math.sin(t/50+i*2)>.7?.5:0)));for(let x=-2;x<W;x+=36)siege2(x+1,110,34,16);
@@ -69,10 +69,10 @@ ROOMS.arrivee={marche:1,walk:[14,306,139,142],draw:drawArrivee,spots:()=>[
   {id:'lea',name:'une jeune femme',r:[131,82,22,20],w:[142,140],examiner:()=>say('yvan',TX('arrivee.lea',"Une jeune femme. Elle regarde la salle.")),parler:()=>say('yvan',TX('arrivee.asseoir',"On s'installe d'abord."))},
   {id:'sieges',name:'nos places',r:[124,113,72,26],w:[PL_YVAN,140],exit:sInstaller,utiliser:sInstaller,prendre:sInstaller,examiner:()=>say('yvan',TX('arrivee.sieges',"Deux sièges libres au dernier rang. Ce sont les nôtres.")),with:{billets:async()=>{await say('yvan',TX('arrivee.billets',"Dernier rang, tout en haut. C'est bien là."));return sInstaller()}}},
   {id:'ouvreuse',name:'l’ouvreuse',vis:()=>!S.f.tOuvreuse,r:[O.x-10,82,20,58],w:[O.x+26,140],examiner:()=>say('yvan',TX('arrivee.ouvreuse',"L'ouvreuse. Elle place les spectateurs.")),parler:placer,utiliser:placer,with:{billets:placer}},
-  {id:'bogdan',name:'Bogdan',r:[B.x-9,B.y-58,18,58],w:[P.x,140],examiner:()=>say('narr',TX('arrivee.bogdan',"Bogdan, l'ami d'Yvan.")),parler:async()=>{await say('bogdan',TX('arrivee.bogdan1',"On est vraiment tout en haut !"));await say('yvan',TX('arrivee.bogdan2',"Au moins, on voit toute la salle."))}}]};
+  {id:'bogdan',name:'Bogdan',r:[B.x-9,B.y-58,18,S.f.tOuvreuse?31:58],w:[P.x,140],examiner:()=>say('narr',TX('arrivee.bogdan',"Bogdan, l'ami d'Yvan.")),parler:async()=>{await say('bogdan',TX('arrivee.bogdan1',"On est vraiment tout en haut !"));await say('yvan',TX('arrivee.bogdan2',"Au moins, on voit toute la salle."))}}]};
 async function placer(){P.face=-1;O.face=1;
   await say('ouvreuse',TX('ouvreuse.1',"Bonsoir messieurs. Vos billets, s'il vous plaît."));await say('yvan',TX('ouvreuse.2',"Les voici."));
-  await say('ouvreuse',TX('ouvreuse.3',"Merci. Suivez-moi."));O.tx=PL_BOGDAN-4;await walkTo(PL_YVAN,140);await attendre(()=>!O.walk);O.x=O.tx;O.face=1;
+  await say('ouvreuse',TX('ouvreuse.3',"Merci. Suivez-moi."));O.tx=PL_YVAN-32;await walkTo(PL_YVAN,140);await attendre(()=>!O.walk);O.x=O.tx;O.face=1;
   await say('ouvreuse',TX('ouvreuse.4',"C'est ici, deux rangs derrière ces dames."));await say('ouvreuse',TX('ouvreuse.5',"Et voici le fascicule. Bonne soirée !"));addItem('fascicule');await say('yvan',TX('ouvreuse.6',"Merci, bonne soirée."));
   check('tOuvreuse');O.tx=-40;if(skipAll)O.x=-40}
 function attendre(ok){return new Promise(f=>{const i=setInterval(()=>{if(ok()||skipAll){clearInterval(i);f()}},40)})}
