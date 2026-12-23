@@ -8,5 +8,6 @@ ordre=[l.strip() for l in lire('ordre.txt').splitlines() if l.strip() and l[0]!=
 html=lire('index.html').replace('/*@CSS*/',lire('css/style.css')).replace('/*@JS*/',''.join(lire(p)+'\n' for p in ordre)).replace('__VERSION__',V)
 os.makedirs(os.path.join(ICI,'dist'),exist_ok=True)
 open(os.path.join(ICI,'dist/index.html'),'w',encoding='utf-8').write(html)
-open(os.path.join(ICI,'dist/chatelet.html'),'w',encoding='utf-8').write(re.sub(r'</?(?:html|head|body)[^>]*>|<!doctype html>|<meta (?:charset|name="viewport")[^>]*>','',html))
+open(os.path.join(ICI,'dist/chatelet.html'),'w',encoding='utf-8').write(re.sub(r'</?(?:html|head|body)[^>]*>|<!doctype html>|<link rel="icon".*?icon-192.png">(?=\n)|<meta (?:charset|name="viewport")[^>]*>','',html))
+import shutil;shutil.copytree(os.path.join(ICI,'src/icons'),os.path.join(ICI,'dist/icons'),dirs_exist_ok=True) if os.path.isdir(os.path.join(ICI,'src/icons')) else None
 print('v'+V,len(html)//1024,'Ko')

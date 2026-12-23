@@ -14,7 +14,7 @@ function updVerbs(){updSentence()}
 function updSentence(){let s=verb&&pending?VL[verb]+' '+ITEMS[pending]+' avec '+(hover||'…'):hover;sentEl.textContent=mode==='play'&&s?s.charAt(0).toUpperCase()+s.slice(1):'\u00a0'}
 function resetVerb(){verb=null;pending=null;renderInv();updVerbs()}
 const pick=a=>a[Math.random()*a.length|0],no=()=>pick(TX('commun.non',["Je ne peux pas faire ça.","Ça ne mène à rien.","Hmm, non."]));
-$('aideBtn').onclick=()=>{if(busy||mode!=='play')return;run(()=>{if(S.f.soif&&!S.f.tBoisson){const e=S.inv.includes('boisson')?2:S.inv.includes('pieces')?1:0,c='b'+e,n=S.f.aide[c]||0;S.f.aide[c]=n+1;
+$('aideBtn').onclick=()=>{if(DESC.on){DESC.indice=true;return}if(busy||mode!=='play')return;run(()=>{if(S.f.soif&&!S.f.tBoisson){const e=S.inv.includes('boisson')?2:S.inv.includes('pieces')?1:0,c='b'+e,n=S.f.aide[c]||0;S.f.aide[c]=n+1;
    return say('narr',[[TX('aide.b0v',"Une boisson, ça se paie. Où sont les sous d'Yvan ?"),TX('aide.b0p',"À vos places, fouille le grand manteau posé devant Yvan.")],[TX('aide.b1v',"Bogdan a soif, et Yvan a de quoi payer."),TX('aide.b1p',"Sors de la salle, traverse le couloir, entre au bar et parle au barman.")],[TX('aide.b2v',"Bogdan attend sa boisson."),TX('aide.b2p',"Retourne à vos places et parle à Bogdan, ou donne-lui la boisson.")]][e][Math.min(n,1)])}
   if(S.f.fin)return SUITE();
   if(S.f.entracte){const e=S.f.tBagarre?2:S.f.vuBagarre?1:0,c='e'+e,n=S.f.aide[c]||0;S.f.aide[c]=n+1;

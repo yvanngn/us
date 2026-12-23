@@ -43,10 +43,27 @@ async def main():
       await bout();await clic(143,105);await libre();v(nom+' : pas sur le fan de Big Bang',await pg.evaluate("lastSay.text.includes('dégoûtant')&&S.inv.includes('pleine')"))
       if not await pg.evaluate("pending==='pleine'"):await bout()
       await clic(172,105);await pg.wait_for_function("pleurs===1",timeout=20000);await pg.wait_for_timeout(500);await cap('20pleurs');await libre();v(nom+' : il part en pleurant, bagarre finie',await pg.evaluate("S.f.tBagarre&&!S.inv.includes('pleine')"))
-      await pg.evaluate("S.room='couloir';P.x=P.tx=60;P.y=P.ty=132");await clic(30,60);await pg.wait_for_function("S.room==='regard'&&regardK===2",timeout=60000);await pg.wait_for_timeout(500);await cap('21rougit');await pg.wait_for_function("S.room==='marches'&&marcheT>55",timeout=30000);await cap('22marches');await pg.wait_for_function("S.f.fin&&!busy",timeout=40000);v(nom+' : fin du chapitre 1',await pg.evaluate("S.room==='marches'"))
+      await pg.evaluate("S.room='couloir';save()")
       v(nom+' : pas de défilement horizontal',await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"))
-      await pg.reload(wait_until='domcontentloaded');await pg.click('#mCont');await pg.wait_for_timeout(200);v(nom+' : la partie reprend',await pg.evaluate("mode==='play'&&S.room==='marches'"));v(nom+' : aucune erreur',not err);print(*err[:3]);await pg.close()
-    await asyncio.gather(parcours('bureau',1280,800),parcours('mobile',390,800))
+      await pg.reload(wait_until='domcontentloaded');await pg.click('#mCont');await pg.wait_for_timeout(200);v(nom+' : la partie reprend',await pg.evaluate("mode==='play'&&S.room==='couloir'"));v(nom+' : aucune erreur',not err);print(*err[:3]);await pg.close()
+    async def fin(nom,w,h):
+      pg=await nav.new_page(viewport={'width':w,'height':h});err=[];pg.on('pageerror',lambda e:err.append(str(e)));await pg.goto(U,wait_until='domcontentloaded')
+      async def cap(n):
+        if CAP:await pg.screenshot(path=f'dist/{nom}_{n}.png')
+      async def clic(x,y):
+        b=await pg.locator('#cv').bounding_box();await pg.mouse.click(b['x']+x/320*b['width'],b['y']+y/144*b['height'])
+      await pg.wait_for_timeout(300);await cap('20menu');await pg.fill('#vol_mus','25');v(nom+' : volume de la musique',await pg.evaluate("VOL.mus===.25&&JSON.parse(localStorage.getItem('chatelet_vol')).mus===.25"));await pg.click('#on_sfx');v(nom+' : bruitages coupés',await pg.evaluate("!VOL.sfxOn&&VOL.musOn"));await pg.click('#on_sfx')
+      await pg.evaluate("S=defState();S.started=true;Object.assign(S.f,{tOuvreuse:true,tPlace:true,manteau:true,entracte:true,acte2:true,dehors:true});reprendre()");await pg.wait_for_function("DESC.on",timeout=25000)
+      v(nom+' : 24 personnes, une seule par description',await pg.evaluate("DESC.gens.length===24&&CIBLES.every(c=>DESC.gens.filter(g=>c.ok(FICHES[g.id])).length===1)"));await pg.wait_for_timeout(500);await cap('21foule')
+      await clic(*await pg.evaluate("posFoule(DESC.gens.filter(g=>g.cible===undefined).sort((a,b)=>Math.hypot(posFoule(b)[0]-posCible()[0],posFoule(b)[1]-posCible()[1])-Math.hypot(posFoule(a)[0]-posCible()[0],posFoule(a)[1]-posCible()[1]))[0])"));v(nom+' : mauvaise personne non comptée',await pg.evaluate("DESC.n===0&&DESC.err===1"))
+      for i in range(7):
+        await pg.wait_for_function("DESC.on&&!DESC.change",timeout=9000);await clic(*await pg.evaluate("posCible()"));v(nom+f' : personne {i+1} trouvée',await pg.evaluate("DESC.n")==i+1)
+        if i==2:await pg.wait_for_timeout(700);await cap('22tourne')
+      await pg.wait_for_function("enBas===2",timeout=20000);await cap('23bas');await pg.wait_for_function("S.room==='rue'&&yDir===1&&!yMarche",timeout=25000);await cap('24rue');await pg.wait_for_function("triste===1",timeout=25000);await pg.wait_for_timeout(300);await cap('25triste')
+      await pg.wait_for_function("S.f.fin&&!busy",timeout=25000);v(nom+' : fin du chapitre dans la rue',await pg.evaluate("S.room==='rue'"));v(nom+' : pas d’erreur à la fin',not err);print(*err[:2]);await pg.close()
+    G=[g for g in sys.argv[1:] if not g.startswith('--')] or ['fin','parcours']
+    if 'fin' in G:await asyncio.gather(fin('bureau',1280,800),fin('mobile',390,800))
+    if 'parcours' in G:await asyncio.gather(parcours('bureau',1280,800),parcours('mobile',390,800))
     await nav.close()
   print(sum(R),'/',len(R),'vérifications');sys.exit(0 if all(R) else 1)
 asyncio.run(main())

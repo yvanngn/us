@@ -5,7 +5,7 @@ On joue Yvan tout ce chapitre. Avant le spectacle, Yvan pose son grand manteau d
 ## Énigme
 Boisson : manteau → pièces → barman → boisson → Bogdan. Sans sous, Yvan dit qu'il n'en a pas.
 Suite : Bogdan boit et doit aller aux toilettes, mais le spectacle va commencer. Le voisin de la dame âgée est embêté, il n'a pas eu le programme. Yvan garde le sien (il ne connaît pas l'histoire, et c'est un souvenir), en trouve un dans la poubelle du couloir et reçoit une bouteille. Bogdan se cache, rend la bouteille. Yvan remarque qu'il aurait eu le temps d'aller aux toilettes ; « c'est vrai ». La lumière s'éteint, la pièce commence.
-Après une heure et demie, entracte (Céline s'est souvent retournée vers Yvan). Dans le couloir, Yvan est trop timide pour parler à Céline ; Bogdan aime les chansons et avait lu la pièce plus jeune. Sur le balcon, deux jeunes se battent (Big Bang Theory contre How I Met), la sécurité est gênée ; on ne rentre pas avant la fin de la bagarre. Yvan jette la bouteille sur le fan de How I Met, qui part en pleurant (refus pour l'autre). Fin de la pièce : Céline sort avant Yvan, le regarde et sourit, Yvan rougit, tout le monde descend les marches. Carton « Fin du chapitre 1 ».
+Après une heure et demie, entracte (Céline s'est souvent retournée vers Yvan). Dans le couloir, Yvan est trop timide pour parler à Céline ; Bogdan aime les chansons et avait lu la pièce plus jeune. Sur le balcon, deux jeunes se battent (Big Bang Theory contre How I Met), la sécurité est gênée ; on ne rentre pas avant la fin de la bagarre. Yvan jette la bouteille sur le fan de How I Met, qui part en pleurant (refus pour l'autre). Fin de la pièce : Céline sort avant Yvan, le regarde et sourit, Yvan rougit. Descente des marches, lente, avec beaucoup de monde : Céline (manteau rouge) se retourne encore. Mini-jeu : Bogdan décrit 7 personnes, Yvan les retrouve ; on change d'escalier toutes les deux personnes. En bas, Céline a disparu. Yvan sort, il fait nuit, il pleut, il est triste. Fin du chapitre 1.
 Énigme 2 : parler au voisin → poubelle → programme → voisin → bouteille → Bogdan.
 ## Personnages
 | Qui | Ce qu'on sait |
@@ -22,9 +22,10 @@ Après une heure et demie, entracte (Céline s'est souvent retournée vers Yvan)
 
 ## Questions en suspens
 - ❓ Chapitre 2 : comment Yvan et Céline se rencontrent-ils ? Qui joue-t-on ?
-- ❓ Titre définitif. Dépôt GitHub à créer.
+- ❓ Titre définitif. 
 ## Inventaire
 Chapitre 1 : début = billets (ajout de Claude) ; en cours = fascicule (ouvreuse), pièces (manteau, dépensées au bar), boisson (donnée à Bogdan) ; programme froissé (poubelle, donné au voisin), bouteille vide (voisin, donnée à Bogdan) ; bouteille pleine (jetée à l'entracte) ; fin = billets, fascicule.
 ## Historique
 - 22/12/2026 : création, trois vues (allée, places de face, scène) et ouverture sur la place.
 - 23/12/2026 : bar et balcon, énigme de la bouteille, lever de rideau, entracte, bagarre, fin du chapitre 1.
+- 23/12/2026 (nuit) : mini-jeu des marches, rue sous la pluie, musiques, volumes, dépôt `yvanngn/us`, déploiement zedtk.com/us.

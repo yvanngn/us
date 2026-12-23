@@ -36,6 +36,7 @@ let queued=null,lastSay=null;
 function replayQueued(){if(!queued||busy||mode!=='play')return;const q=queued;queued=null;if(performance.now()-q.t<1500)(q.right?onRight:onLeft)(q)}
 stage.addEventListener('click',e=>onLeft(e));
 function onLeft(e){
+  if(DESC.on){clicFoule(e);return}
   if(skipFn){skipFn();return}
   if(busy||mode!=='play')return;
   checkEl.style.display='none';

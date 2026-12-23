@@ -8,6 +8,7 @@ js/scenes/place.js
 js/scenes/bar.js
 js/scenes/spectacle.js
 js/scenes/entracte.js
+js/scenes/descente.js
 js/moteur/interface.js
 js/moteur/moteur.js
 js/moteur/boucle.js

@@ -16,7 +16,7 @@ async function decouvrirBagarre(){if(S.f.vuBagarre)return;await waitSkip(500);SF
 const JETER_BB=()=>say('yvan',TX('bagarre.bb',"Je ne peux pas faire ça. C'est dégoûtant."));
 async function jeterHM(){P.face=-1;await say('yvan',TX('bagarre.jet',"Désolé... mais c'est pour la bonne cause."));S.inv=S.inv.filter(x=>x!=='pleine');renderInv();
   SFX.lancer();const t0=t;jet={x0:P.x-8,y0:P.y-34,x1:HM.x,y1:92,t0};await waitSkip(750);jet={plouf:t};SFX.plouf();S.f.mouille=true;await waitSkip(900);await say('hm',TX('bagarre.beurk',"Beurk ! Mais... c'est de la PISSE ?!"));
-  pleurs=1;SFX.pleurs();jet=null;HM.parti=true;await waitSkip(2600);HM.x=400;pleurs=0;S.f.tBagarre=true;check('tBagarre');renderCheck();await say('vigile',TX('bagarre.merci',"Euh... merci, monsieur. Vous pouvez tous retourner à vos places."))}
+  pleurs=1;SFX.pleurs();jet=null;HM.parti=true;await waitSkip(2600);HM.x=400;pleurs=0;check('tBagarre');roomMusic();await say('vigile',TX('bagarre.merci',"Euh... merci, monsieur. Vous pouvez tous retourner à vos places."))}
 function drawBagarre(){if(!enEntracte())return;const on=!S.f.mouille,b=Math.sin(t/7),c=Math.sin(t/11);drawFace('vigile',88,139);if(!on){}else{const k=(t>>2)%6/6;ctx.globalAlpha=.5;for(let i=0;i<5;i++)ovale2(d2(157+Math.sin(i*2+t/9)*13),d2(136-i*2.5),4+k*2,2.5,'#9a8e78');ctx.globalAlpha=1}
   if(on)drawPoings('bb',143+b*2.5,139,(t>>3)%4,1);else drawFace('bb',138,139);
   if(!S.f.tBagarre){if(HM.parti){HM.x+=1.5;drawProfil('hm',HM.x,140,(t/4|0)%MARCHE_N,1)}else if(on)drawPoings('hm',HM.x+c*2.5,139,((t>>3)+2)%4,-1);else drawFace('hm',HM.x,139);
@@ -32,7 +32,7 @@ async function laFin(){skipAll=false;noirK=rideauK=1;await waitSkip(1500);await 
   stopMusic();await carton('La fin de la pièce',2200);S.f.spectacle=false;S.f.noir=false;rideauK=0;SFX.bravo();await fade(false);await waitSkip(3200);
   await say('bogdan',TX('fin2.2',"Bravo ! C'était magnifique."));await fade(true);skipAll=false;S.room='regard';regardK=0;P.walk=false;playMusic('nuit');await fade(false);await waitSkip(1600);
   await say('narr',TX('fin2.3',"En sortant, la dame à la tresse jette un regard insistant à Yvan."));regardK=1;await waitSkip(1500);await say('narr',TX('fin2.4',"Un sourire se dessine sur ses lèvres."));regardK=2;await waitSkip(1200);await say('narr',TX('fin2.5',"Yvan rougit."));await waitSkip(1200);
-  await fade(true);S.room='marches';marcheT=0;S.f.fin=true;save();await fade(false);await waitSkip(8500);await carton('Fin du chapitre 1',3600);await fade(false)}
+  await fade(true);await laDescente()}
 let regardK=0;
 function drawRegard(){fond('regard',()=>{peindreCouloir();ctx.fillStyle='rgba(30,6,14,.55)';ctx.fillRect(0,0,W,H)});halo([[134,58],[212,30],[76,30]],'rgba(255,170,90,.25)',40);
   ctx.save();ctx.translate(88,64);ctx.scale(2.1,2.1);drawBuste('celine',0,0,{g:1,s:regardK>0,n:regardK<1});ctx.restore();
@@ -50,7 +50,8 @@ function peindreMarches(){bandes2(0,0,W,H,['#a8864e','#d8bd86','#eedcb2','#ead6a
   for(let x=0;x<W;x+=.5){const y=solMarche(x);rh(x,y,.5,H-y,'#cdb88c')}for(let i=0;i<25;i++){const x=40+i*9,y=66+i*3;if(x<256){rh(x,y,9,1,'#fff4d4');rh(x,y+1,9,2.5,'#a02a38');rh(x+8,y,1,3.5,'#6a1420')}}rh(0,66,40,1,'#fff4d4');rh(0,67,40,3,'#a02a38');rh(256,138,64,6,'#8e2230');
   for(let i=0;i<9;i++){const x=10+i*27,y=solMarche(x+20)+10;if(H-y>10)panneau2(x,y,22,H-y-4,'#dcc898','#fff0c8','#9a8050')}}
 const DESCENTE=['lea','celine','s2','mamie','yvan','bogdan','voisin','s3','s5','s4'];
-function drawMarches(){fond('marches',peindreMarches);halo([[60,24],[180,24],[240,24]],'rgba(255,200,110,.3)',44);marcheT+=.55;
+function drawMarches(){fond('marches',peindreMarches);halo([[60,24],[180,24],[240,24]],'rgba(255,200,110,.3)',44);if(enBas){drawFace('s5',22,67);drawProfil('bogdan',Math.max(10,xBas-26),solMarche(Math.max(10,xBas-26))+1.5,enBas===1?(t/4|0)%8:-1,1);if(enBas===2)drawFace('yvanM',xBas,solMarche(xBas)+1.5);else drawProfil('yvanM',xBas,solMarche(xBas)+1.5,(t/4|0)%8,1);return}
+  marcheT+=.55;
   [...DESCENTE].map((id,i)=>[id,132-i*30-(i>3?14:0)+marcheT]).reverse().forEach(([id,x])=>{if(x<-16||x>338)return;const y=solMarche(x)+1.5;if(id==='celine'&&marcheT>40&&marcheT<78)drawFace(id,x,y,{});else drawProfil(id,x,y,(t/5|0)%MARCHE_N,1)})}
 const SUITE=()=>say('narr',TX('fin2.suite',"À suivre..."));
 ROOMS.regard={walk:[0,320,0,144],draw:drawRegard,spots:()=>[]};

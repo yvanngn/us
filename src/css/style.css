@@ -190,3 +190,10 @@ body.hd #title{font-family:'Limelight',serif;background:rgba(10,2,8,.25)}
 body.hd #title{justify-content:flex-start;padding-top:2.5%;background:linear-gradient(rgba(10,2,8,.75),rgba(10,2,8,0) 55%)}body.hd #title br{display:none}
 @media (max-width:760px){#app{max-width:none}#dlg{height:142px}}
 #title{z-index:3}body.hd #title.carton{justify-content:center;padding-top:0;background:none}
+
+#consigne{display:none;position:absolute;top:3%;right:2%;width:46%;z-index:4;pointer-events:none;font-size:clamp(16px,1.8vw,21px);line-height:1.3;padding:.5em .9em;color:#fff6e4;background:rgba(26,5,10,.92);border:2px solid var(--line);border-radius:12px;text-shadow:0 2px 0 #000}
+#consigne.g{right:auto;left:2%}#consigne b{display:block;font:400 .95em 'Limelight',serif;color:#8fc4ff;padding-right:3em}#consigne i{position:absolute;top:.4em;right:.8em;font-style:normal;color:var(--verbOn)}
+.sons{display:grid;gap:10px;margin:6px 0 12px}.sons div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 3.4em;gap:10px;align-items:center}
+body.hd .sons button{background:var(--panel2);color:var(--verb);border:2px solid #000;border-radius:8px;min-height:44px;font-size:16px}body.hd .sons button[aria-pressed=false]{background:#33161c;color:#b99}
+body.hd #menu .sons input{width:100%;min-height:44px;accent-color:#ffcf6a;border:0;background:none;padding:0;margin:0}
+@media (max-width:760px){#consigne,#consigne.g{position:relative;left:0;right:0;top:0;width:auto;min-height:100%;font-size:18px;box-sizing:border-box}}
