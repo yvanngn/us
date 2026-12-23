@@ -61,7 +61,17 @@ async def main():
         if i==2:await pg.wait_for_timeout(700);await cap('22tourne')
       await pg.wait_for_function("enBas===2",timeout=20000);await cap('23bas');await pg.wait_for_function("S.room==='rue'&&yDir===1&&!yMarche",timeout=25000);await cap('24rue');await pg.wait_for_function("triste===1",timeout=25000);await pg.wait_for_timeout(300);await cap('25triste')
       await pg.wait_for_function("S.f.fin&&!busy",timeout=25000);v(nom+' : fin du chapitre dans la rue',await pg.evaluate("S.room==='rue'"));v(nom+' : pas d’erreur à la fin',not err);print(*err[:2]);await pg.close()
-    G=[g for g in sys.argv[1:] if not g.startswith('--')] or ['fin','parcours']
+    G=[g for g in sys.argv[1:] if not g.startswith('--')] or ['mdp','fin','parcours']
+    if 'mdp' in G:
+      import subprocess,shutil
+      R0=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));out=os.path.join(R0,'dist/protege.html')
+      subprocess.run([sys.executable,os.path.join(R0,'tools/chiffrer.py'),os.path.join(R0,'dist/index.html'),out],env={**os.environ,'MOT_DE_PASSE':'Éléphant'},check=True,capture_output=True)
+      pg=await nav.new_page(viewport={'width':390,'height':800});err=[];pg.on('pageerror',lambda e:err.append(str(e)));await pg.goto('file://'+out,wait_until='domcontentloaded')
+      v('mdp : le jeu est illisible sans mot de passe','Bogdan' not in open(out,encoding='utf-8').read())
+      if CAP:await pg.screenshot(path='dist/mdp.png')
+      await pg.fill('#p','faux');await pg.click('form button');await pg.wait_for_function("document.getElementById('m').textContent.includes('incorrect')");v('mdp : mauvais mot de passe refusé',True)
+      await pg.fill('#p','elephant ');await pg.click('form button');await pg.wait_for_selector('#mNew');v('mdp : accepté sans accent ni majuscule',True)
+      await pg.reload(wait_until='domcontentloaded');await pg.wait_for_selector('#mNew');v('mdp : retenu au retour, sans erreur',not err);print(*err[:2]);await pg.close()
     if 'fin' in G:await asyncio.gather(fin('bureau',1280,800),fin('mobile',390,800))
     if 'parcours' in G:await asyncio.gather(parcours('bureau',1280,800),parcours('mobile',390,800))
     await nav.close()
