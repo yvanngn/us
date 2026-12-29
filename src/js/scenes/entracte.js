@@ -2,7 +2,7 @@
 let celineRegard=0,marcheT=0,jet=null,pleurs=0;const HM={x:172,parti:false};
 async function carton(txt,ms=3000){fadeEl.style.opacity=1;await wait(400);titleEl.classList.add('carton');titleEl.innerHTML='<span class="t">'+txt+'</span>';titleEl.style.opacity=1;await waitSkip(ms);titleEl.style.opacity=0;await wait(skipAll?100:700);titleEl.classList.remove('carton')}
 async function seRetourne(ms){celineRegard=1;await waitSkip(ms);celineRegard=0;await waitSkip(900)}
-async function leSpectacle(){skipAll=false;if(S.room!=='vue')await go('vue',160,140);rideauK=noirK=1;await waitSkip(1200);await seRetourne(1900);await say('yvan',TX('piece.1',"(La spectatrice séduisante s'est retournée...)"));await waitSkip(1200);await seRetourne(2300);await say('yvan',TX('piece.2',"(Encore ? C'est moi qu'elle regarde ?)"));await waitSkip(900);await seRetourne(1500);await entracte()}
+async function leSpectacle(){skipAll=false;if(S.room!=='vue')await go('vue',160,140);rideauK=noirK=1;await waitSkip(1200);await waitSkip(1400);await seRetourne(2600);await say('yvan',TX('piece.1',"(La spectatrice séduisante s'est retournée...)"));await waitSkip(2600);await entracte()}
 async function entracte(){skipAll=false;stopMusic();await carton('Une heure et demie plus tard');SFX.bravo();await carton('Entracte',2200);
   S.f.entracte=true;S.f.noir=S.f.spectacle=false;noirK=rideauK=0;S.room='couloir';P.x=P.tx=112;P.y=P.ty=138;P.walk=false;roomMusic();save();await fade(false);await bogdanChansons()}
 async function bogdanChansons(){await say('bogdan',TX('entracte.1',"Je trouve les chansons très belles."));await say('bogdan',TX('entracte.2',"J'avais lu la pièce quand j'étais plus jeune."))}
@@ -28,7 +28,7 @@ function drawBagarre(){if(!enEntracte())return;const on=!S.f.mouille,b=Math.sin(
 function drawPoings(id,x,y,f,face){ombre(x,y,10);sprite(id+'_q'+f,18,62,38,64,()=>profil(FICHES[id],-1,f),x,y,face<0)}
 /* ---- fin de la pièce ---- */
 async function finPiece(){S.f.acte2=true;await fade(true);S.room='vue';S.f.noir=S.f.spectacle=true;noirK=rideauK=1;roomMusic();save();await fade(false);await laFin()}
-async function laFin(){skipAll=false;noirK=rideauK=1;await waitSkip(1500);await seRetourne(2200);await say('yvan',TX('fin2.1',"(Elle se retourne encore...)"));await waitSkip(1000);
+async function laFin(){skipAll=false;noirK=rideauK=1;await waitSkip(1500);await waitSkip(2400);
   stopMusic();await carton('La fin de la pièce',2200);S.f.spectacle=false;S.f.noir=false;rideauK=0;SFX.bravo();await fade(false);await waitSkip(3200);
   await say('bogdan',TX('fin2.2',"Bravo ! C'était magnifique."));await fade(true);skipAll=false;S.room='regard';regardK=0;P.walk=false;playMusic('nuit');await fade(false);await waitSkip(1600);
   await say('narr',TX('fin2.3',"En sortant, la spectatrice séduisante jette un regard insistant à Yvan."));regardK=1;await waitSkip(1500);await say('narr',TX('fin2.4',"Un sourire se dessine sur ses lèvres."));regardK=2;await waitSkip(1200);await say('narr',TX('fin2.5',"Yvan rougit."));await waitSkip(1200);
@@ -52,7 +52,7 @@ function peindreMarches(){bandes2(0,0,W,H,['#a8864e','#d8bd86','#eedcb2','#ead6a
 const DESCENTE=['lea','celine','s2','mamie','yvan','bogdan','voisin','s3','s5','s4'];
 function drawMarches(){fond('marches',peindreMarches);halo([[60,24],[180,24],[240,24]],'rgba(255,200,110,.3)',44);if(enBas){drawFace('s5',22,67);drawProfil('bogdan',Math.max(10,xBas-26),solMarche(Math.max(10,xBas-26))+1.5,enBas===1?(t/4|0)%8:-1,1);if(enBas===2)drawFace('yvanM',xBas,solMarche(xBas)+1.5);else drawProfil('yvanM',xBas,solMarche(xBas)+1.5,(t/4|0)%8,1);return}
   marcheT+=.55;
-  [...DESCENTE].map((id,i)=>[id,132-i*30-(i>3?14:0)+marcheT]).reverse().forEach(([id,x])=>{if(x<-16||x>338)return;const y=solMarche(x)+1.5;if(id==='celine'&&marcheT>40&&marcheT<78)drawFace(id,x,y,{});else drawProfil(id,x,y,(t/5|0)%MARCHE_N,1)})}
+  [...DESCENTE].map((id,i)=>[id,132-i*30-(i>3?14:0)+marcheT]).reverse().forEach(([id,x])=>{if(x<-16||x>338)return;const y=solMarche(x)+1.5;drawProfil(id,x,y,(t/5|0)%MARCHE_N,1)})}
 const SUITE=()=>say('narr',TX('fin2.suite',"À suivre..."));
 ROOMS.regard={walk:[0,320,0,144],draw:drawRegard,spots:()=>[]};
 ROOMS.marches={walk:[0,320,0,144],draw:drawMarches,spots:()=>[{id:'suite',name:'le grand escalier',r:[0,0,320,144],w:[0,0],click:SUITE,examiner:SUITE}]};

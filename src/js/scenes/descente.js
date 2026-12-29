@@ -34,7 +34,7 @@ function drawDescente(){if(DESC.on&&!DESC.change&&t-DESC.tour>2400)tournerEscali
   const ph=s%10,n=s/10|0;for(let i=-1;i<34;i++){const x=i*10-ph,y=64+x*.2;rh(d2(x),d2(y),10.5,H-y,(i+n)%2?'#d6c294':'#ccb688');rh(d2(x),d2(y+5),10.5,48,(i+n)%2?'#a42c3a':'#982634');rh(d2(x+9),d2(y),1,H-y,'rgba(60,20,20,.35)');rh(d2(x),d2(y),1,H-y,'rgba(255,240,200,.35)')}
   for(let i=-1;i<28;i++){const x=i*12-(s%12);rh(d2(x),d2(44+x*.2),1.5,21,'#b8863a')}for(let x=0;x<W;x+=1)rh(x,d2(42+x*.2),1,2.5,'#f0cc78');
   const L=DESC.gens.filter(g=>!g.out||g.out<24).map(g=>({y:solDesc(g.x,g.l)+g.l*.01,g}));
-  const regarde=(t%300)<95,cx=300,cy=solDesc(cx,1);L.push({y:solDesc(280,0),fn:()=>drawProfil('leaM',280,solDesc(280,0),marche?f%8:-1,1)},{y:cy,fn:()=>regarde?drawFace('celineM',cx,cy):drawProfil('celineM',cx,cy,marche?(f+3)%8:-1,1)},{y:solDesc(46,1)+4,fn:()=>drawProfil('bogdan',46,solDesc(46,1)+4,marche?(f+2)%8:-1,1)},{y:solDesc(22,2),fn:()=>drawProfil('yvanM',22,solDesc(22,2),marche?f%8:-1,1)});
+  const cx=300,cy=solDesc(cx,1);L.push({y:solDesc(280,0),fn:()=>drawProfil('leaM',280,solDesc(280,0),marche?f%8:-1,1)},{y:cy,fn:()=>drawProfil('celineM',cx,cy,marche?(f+3)%8:-1,1)},{y:solDesc(46,1)+4,fn:()=>drawProfil('bogdan',46,solDesc(46,1)+4,marche?(f+2)%8:-1,1)},{y:solDesc(22,2),fn:()=>drawProfil('yvanM',22,solDesc(22,2),marche?f%8:-1,1)});
   L.sort((a,b)=>a.y-b.y).forEach(({g,y,fn})=>{if(fn)return fn();if(g.out){g.out++;ctx.globalAlpha=Math.max(0,1-g.out/24);drawProfil(g.id,g.x+g.out*.6,y-g.out*.8,0,1);ctx.globalAlpha=1;return}
     if(DESC.vide){g.x+=(g.l?1:-1)*.2;ctx.globalAlpha=Math.max(0,1-(t-DESC.vide)/60)}drawProfil(g.id,g.x,d2(y),marche?(f+g.ph)%8:-1,1);ctx.globalAlpha=1});
   ctx.restore();
@@ -70,7 +70,7 @@ async function marcherRue(x,ms){yDir=x>yRue?1:-1;yMarche=true;const x0=yRue,t0=p
 ROOMS.rue={walk:[0,320,0,144],draw:drawRue,spots:()=>[{id:'suite',name:'la rue',r:[0,0,320,144],w:[0,0],click:()=>SUITE(),examiner:()=>SUITE()}]};
 /* enchaînement : foule, bas des marches, rue, fin du chapitre */
 async function laDescente(){skipAll=false;S.f.fin=false;S.f.noir=S.f.spectacle=false;noirK=rideauK=0;S.f.dehors=true;S.room='descente';creerFoule();DESC.on=false;DESC.vide=0;DESC.dir=1;roomMusic();save();await fade(false);
-  await waitSkip(900);await say('yvan',TX('desc.intro1',"Regarde, elle se retourne encore ! Mais il y a trop de monde."));await say('bogdan',TX('desc.intro2',"Je te dis qui nous bloque, et toi tu les trouves. Il y en a sept."));await jouerDescente();
+  await waitSkip(900);await say('yvan',TX('desc.intro1',"Elle est juste devant ! Mais il y a trop de monde."));await say('bogdan',TX('desc.intro2',"Je te dis qui nous bloque, et toi tu les trouves. Il y en a sept."));await jouerDescente();
   await fade(true);S.room='marches';enBas=1;xBas=40;await fade(false);const t0=performance.now();while(!skipAll&&performance.now()-t0<4600){xBas=40+218*(performance.now()-t0)/4600;await wait(30)}xBas=258;enBas=2;
   await say('yvan',TX('rue.1',"Où est-elle passée ?"));await fade(true);skipAll=false;enBas=0;S.room='rue';triste=0;yRue=66;yDir=0;roomMusic();await fade(false);await waitSkip(900);await marcherRue(172,3400);yDir=-1;await waitSkip(1100);yDir=1;await waitSkip(1100);yDir=-1;await waitSkip(800);yDir=0;
   await say('yvan',TX('rue.2',"Je ne vois plus son manteau rouge..."));for(let i=0;i<=20&&!skipAll;i++){triste=i/20;await wait(45)}triste=1;await waitSkip(3200);S.f.fin=true;save();await carton('Fin du chapitre 1',4200);triste=0;await fade(false)}

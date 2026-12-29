@@ -84,9 +84,8 @@ async function poserManteau(){SFX.tissu();S.f.manteau=true;await waitSkip(500);a
 function attendreBogdan(x){B.tx=x;B.but=true;return new Promise(f=>{const i=setInterval(()=>{if(Math.abs(B.x-x)<1||skipAll){B.x=x;B.but=false;B.walk=false;clearInterval(i);f()}},40)})}
 /* vue depuis nos places : Céline et sa fille deux rangs devant */
 function drawVue(){salleVivante();drawPlateau();garde2();rh(0,101,W,43,'#2a0a0e');
-  const regard=celineRegard||(S.f.spectacle&&!busy&&t%900<150);
   [[16,'s2'],[64,'s4'],[112,'lea'],[208,'s3'],[256,'s1'],[304,'s5']].forEach(([x,id])=>drawDos(id,x,94,1.5));
-  if(regard){ctx.save();ctx.translate(160,95);ctx.scale(.7,.7);drawBuste('celine',0,0,{g:0,s:celineRegard});ctx.restore()}else drawDos('celine',160,94,1.5);
+  if(celineRegard)sprite('celine_assiseprofil',18,14,36,54,()=>profilAssis(FICHES.celine),160,94);else drawDos('celine',160,94,1.5);
   for(let x=-8;x<W;x+=48)siege2(x+1,111,46,20);
   [[52,'s5'],[124,'s1'],[196,'s2'],[268,'s4']].forEach(([x,id])=>drawDos(id,x,117,2.1));
   for(let x=-56;x<W;x+=72)siege2(x+3+36,137,66,20);if(S.f.manteau)drawManteau(160,126,1.1);if(noirK<.5)poussiere();noirSalle(.5)}
@@ -95,5 +94,5 @@ ROOMS.vue={walk:[0,320,0,144],draw:drawVue,spots:()=>[
   {id:'loges',name:'les balcons',r:[0,14,80,62],w:[0,0],examiner:()=>say('yvan',TX('vue.balcons',"Les balcons se remplissent."))},
   {id:'colonne',name:'la colonne',r:[282,54,20,58],w:[0,0],examiner:()=>say('yvan',TX('vue.colonne',"Heureusement qu'on n'est pas assis derrière la colonne."))},
   {id:'lea',name:'la jeune femme',r:[99,82,26,26],w:[0,0],examiner:()=>say('yvan',TX('places.lea',"Elle ressemble à la dame d'à côté. Sa fille, peut-être.")),parler:()=>say('narr',TX('places.lea2',"Elle regarde la salle."))},
-  {id:'celine',name:'la spectatrice séduisante',r:[146,80,28,30],w:[0,0],examiner:()=>say('yvan',TX('vue.celine',"La spectatrice séduisante, deux rangs devant.")),parler:async()=>{celineRegard=1;SFX.pick();await say('narr',TX('places.celine2',"La spectatrice se retourne et sourit."));celineRegard=0}},
+  {id:'celine',name:'la spectatrice séduisante',r:[146,80,28,30],w:[0,0],examiner:()=>say('yvan',TX('vue.celine',"La spectatrice séduisante, deux rangs devant.")),parler:()=>TIMIDE()},
   {id:'retour',name:'revenir à nos places',r:[0,134,320,10],w:[0,0],exit:()=>go('places',122,60),utiliser:()=>go('places',122,60)}]};
