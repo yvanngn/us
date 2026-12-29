@@ -15,7 +15,7 @@ function creerFoule(){const P1=a=>a[Math.random()*a.length|0],PEAUX=['#f0c8a8','
   Object.keys(SPRITES).forEach(k=>{if(k.startsWith('foule'))delete SPRITES[k]});
   const L=CIBLES.map((c,i)=>({...c.f,cible:i}));while(L.length<24){const p={ch:P1(CH),coif:P1(CO),haut:P1(HAUTS)};if(Math.random()<.22)p.lunettes=1;if(Math.random()<.2)p.chapeau=cap(P1(['#3a6ac0','#e8e2d6','#3f8a4a']));if(Math.random()<.2)p.echarpe=P1(['#3f8a4a','#4a6a9a','#e8c050']);if(p.coif==='court'&&Math.random()<.35)p.barbe=.8;if(!CIBLES.some(c=>c.ok(p)))L.push(p)}
   const places=melange([...Array(24).keys()]);
-  DESC.gens=L.map((p,i)=>{const k=places[i],l=k%3,c=k/3|0,id='foule'+i;FICHES[id]={peau:P1(PEAUX),yeux:'#2a1c16',bas:P1(['#2c2a34','#3a4660','#4a3a30','#5a5650']),chauss:'#1a1416',style:'',gris:mixe(p.ch,1.3),...p};return{id,cible:p.cible,l,x:76+c*27+l*7+rnd(i+c)*4,ph:Math.random()*8|0,out:0}})}
+  DESC.gens=L.map((p,i)=>{const k=places[i],l=k%3,c=k/3|0,id='foule'+i;FICHES[id]={peau:P1(PEAUX),yeux:'#2a1c16',bas:P1(['#2c2a34','#3a4660','#4a3a30','#5a5650']),chauss:'#1a1416',style:'',gris:mixe(p.ch,1.3),...p};return{id,cible:p.cible,l,x:74+c*24+l*6+rnd(i+c)*4,ph:Math.random()*8|0,out:0}})}
 const solDesc=(x,l)=>72+x*.2+l*17;
 const consigneEl=$('consigne');
 function afficherConsigne(){const c=DESC.cibles[DESC.n];if(c===undefined||!DESC.on){consigneEl.style.display='none';return}consigneEl.style.display='block';consigneEl.classList.toggle('g',DESC.dir<0);consigneEl.innerHTML='<b>Bogdan</b>'+echap(CIBLES[c].d)+'<i>'+DESC.n+' / 7</i>';SFX.voix('bogdan')}
@@ -34,7 +34,7 @@ function drawDescente(){if(DESC.on&&!DESC.change&&t-DESC.tour>2400)tournerEscali
   const ph=s%10,n=s/10|0;for(let i=-1;i<34;i++){const x=i*10-ph,y=64+x*.2;rh(d2(x),d2(y),10.5,H-y,(i+n)%2?'#d6c294':'#ccb688');rh(d2(x),d2(y+5),10.5,48,(i+n)%2?'#a42c3a':'#982634');rh(d2(x+9),d2(y),1,H-y,'rgba(60,20,20,.35)');rh(d2(x),d2(y),1,H-y,'rgba(255,240,200,.35)')}
   for(let i=-1;i<28;i++){const x=i*12-(s%12);rh(d2(x),d2(44+x*.2),1.5,21,'#b8863a')}for(let x=0;x<W;x+=1)rh(x,d2(42+x*.2),1,2.5,'#f0cc78');
   const L=DESC.gens.filter(g=>!g.out||g.out<24).map(g=>({y:solDesc(g.x,g.l)+g.l*.01,g}));
-  const cx=300,cy=solDesc(cx,1);L.push({y:solDesc(280,0),fn:()=>drawProfil('leaM',280,solDesc(280,0),marche?f%8:-1,1)},{y:cy,fn:()=>drawProfil('celineM',cx,cy,marche?(f+3)%8:-1,1)},{y:solDesc(46,1)+4,fn:()=>drawProfil('bogdan',46,solDesc(46,1)+4,marche?(f+2)%8:-1,1)},{y:solDesc(22,2),fn:()=>drawProfil('yvanM',22,solDesc(22,2),marche?f%8:-1,1)});
+  const cx=303,lx=284,ly=solDesc(lx,1)-3,cy=solDesc(cx,1);L.push({y:ly,fn:()=>drawProfil('leaM',lx,ly,marche?f%8:-1,1)},{y:cy,fn:()=>drawProfil('celineM',cx,cy,marche?(f+3)%8:-1,1)},{y:solDesc(46,1)+4,fn:()=>drawProfil('bogdan',46,solDesc(46,1)+4,marche?(f+2)%8:-1,1)},{y:solDesc(22,2),fn:()=>drawProfil('yvanM',22,solDesc(22,2),marche?f%8:-1,1)});
   L.sort((a,b)=>a.y-b.y).forEach(({g,y,fn})=>{if(fn)return fn();if(g.out){g.out++;ctx.globalAlpha=Math.max(0,1-g.out/24);drawProfil(g.id,g.x+g.out*.6,y-g.out*.8,0,1);ctx.globalAlpha=1;return}
     if(DESC.vide){g.x+=(g.l?1:-1)*.2;ctx.globalAlpha=Math.max(0,1-(t-DESC.vide)/60)}drawProfil(g.id,g.x,d2(y),marche?(f+g.ph)%8:-1,1);ctx.globalAlpha=1});
   ctx.restore();
@@ -72,6 +72,7 @@ ROOMS.rue={walk:[0,320,0,144],draw:drawRue,spots:()=>[{id:'suite',name:'la rue',
 async function laDescente(){skipAll=false;S.f.fin=false;S.f.noir=S.f.spectacle=false;noirK=rideauK=0;S.f.dehors=true;S.room='descente';creerFoule();DESC.on=false;DESC.vide=0;DESC.dir=1;roomMusic();save();await fade(false);
   await waitSkip(900);await say('yvan',TX('desc.intro1',"Elle est juste devant ! Mais il y a trop de monde."));await say('bogdan',TX('desc.intro2',"Je te dis qui nous bloque, et toi tu les trouves. Il y en a sept."));await jouerDescente();
   await fade(true);S.room='marches';enBas=1;xBas=40;await fade(false);const t0=performance.now();while(!skipAll&&performance.now()-t0<4600){xBas=40+218*(performance.now()-t0)/4600;await wait(30)}xBas=258;enBas=2;
-  await say('yvan',TX('rue.1',"Où est-elle passée ?"));await fade(true);skipAll=false;enBas=0;S.room='rue';triste=0;yRue=66;yDir=0;roomMusic();await fade(false);await waitSkip(900);await marcherRue(172,3400);yDir=-1;await waitSkip(1100);yDir=1;await waitSkip(1100);yDir=-1;await waitSkip(800);yDir=0;
+  await say('yvan',TX('rue.1',"Où est-elle passée ?"));await laRue()}
+async function laRue(){await fade(true);skipAll=false;enBas=0;S.room='rue';triste=0;yRue=66;yDir=0;roomMusic();await fade(false);await waitSkip(900);await marcherRue(172,3400);yDir=-1;await waitSkip(1100);yDir=1;await waitSkip(1100);yDir=-1;await waitSkip(800);yDir=0;
   await say('yvan',TX('rue.2',"Je ne vois plus son manteau rouge..."));for(let i=0;i<=20&&!skipAll;i++){triste=i/20;await wait(45)}triste=1;await waitSkip(3200);S.f.fin=true;save();await carton('Fin du chapitre 1',4200);triste=0;await fade(false)}
 let enBas=0,xBas=40;

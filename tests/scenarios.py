@@ -61,7 +61,24 @@ async def main():
         if i==2:await pg.wait_for_timeout(700);await cap('22tourne')
       await pg.wait_for_function("enBas===2",timeout=20000);await cap('23bas');await pg.wait_for_function("S.room==='rue'&&yDir===1&&!yMarche",timeout=25000);await cap('24rue');await pg.wait_for_function("triste===1",timeout=25000);await pg.wait_for_timeout(300);await cap('25triste')
       await pg.wait_for_function("S.f.fin&&!busy",timeout=25000);v(nom+' : fin du chapitre dans la rue',await pg.evaluate("S.room==='rue'"));v(nom+' : pas d’erreur à la fin',not err);print(*err[:2]);await pg.close()
-    G=[g for g in sys.argv[1:] if not g.startswith('--')] or ['mdp','fin','parcours']
+    async def raccourcis(nom,w,h):
+      pg=await nav.new_page(viewport={'width':w,'height':h});err=[];pg.on('pageerror',lambda e:err.append(str(e)));pg.on('console',lambda m:err.append(m.text) if m.type=='error' and 'ERR_' not in m.text and 'Failed to load' not in m.text else None);await pg.goto(U,wait_until='domcontentloaded')
+      ATT=["S.room==='arrivee'&&!busy&&O.x===216","S.room==='places'&&!busy&&S.f.soif&&!S.f.envie","S.room==='places'&&!busy&&S.f.envie","S.room==='vue'&&celineRegard===1","S.room==='couloir'&&!busy&&S.inv.includes('pleine')","S.room==='balcon'&&S.f.vuBagarre&&!busy","S.room==='vue'&&S.f.acte2&&celineRegard===1","S.room==='descente'&&DESC.on","S.room==='rue'&&yMarche"]
+      for i,a in enumerate(ATT):
+        await pg.evaluate("openMenu()");await pg.click('#mScn')
+        if i==1 and CAP:await pg.wait_for_timeout(200);await pg.screenshot(path=f'dist/{nom}_30scenes.png')
+        await pg.click(f'#scn [data-s="{i}"]');await pg.wait_for_function(a,timeout=25000);v(nom+f' : raccourci {i+1}',True)
+        if i not in (0,1,2,4,5):await pg.reload(wait_until='domcontentloaded')
+      # quitter le mini-jeu par le menu
+      await pg.evaluate("openMenu()");await pg.click('#mScn');await pg.click('#scn [data-s="7"]');await pg.wait_for_function("DESC.on",timeout=25000);await pg.click('#menuBtn');await pg.click('#mScn');await pg.click('#scn [data-s="4"]');v(nom+' : du mini-jeu à l’entracte',await pg.evaluate("S.room==='couloir'&&!busy&&!DESC.on"))
+      for double in (False,True):
+        await pg.evaluate("S.room='couloir';P.x=P.tx=40;P.y=P.ty=132");b=await pg.locator('#cv').bounding_box();x,y=b['x']+265/320*b['width'],b['y']+70/144*b['height']
+        await pg.mouse.click(x,y)
+        if double:await pg.wait_for_timeout(120);await pg.mouse.click(x,y)
+        await pg.wait_for_timeout(900);v(nom+(' : double clic, sortie immédiate' if double else ' : simple clic, Yvan marche'),await pg.evaluate("S.room")==('bar' if double else 'couloir'));await pg.wait_for_function("S.room==='bar'&&!busy",timeout=15000)
+      v(nom+' : raccourcis sans erreur',not err);print(*err[:2]);await pg.close()
+    G=[g for g in sys.argv[1:] if not g.startswith('--')] or ['mdp','raccourcis','fin','parcours']
+    if 'raccourcis' in G:await asyncio.gather(raccourcis('bureau',1280,800),raccourcis('mobile',390,800))
     if 'mdp' in G:
       import subprocess,shutil
       R0=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));out=os.path.join(R0,'dist/protege.html')

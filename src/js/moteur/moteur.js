@@ -35,13 +35,17 @@ function toScene(e){const b=cv.getBoundingClientRect();return[(e.clientX-b.left)
 let queued=null,lastSay=null;
 function replayQueued(){if(!queued||busy||mode!=='play')return;const q=queued;queued=null;if(performance.now()-q.t<1500)(q.right?onRight:onLeft)(q)}
 stage.addEventListener('click',e=>onLeft(e));
+/* double clic sur une sortie : le héros ne finit pas sa marche, on passe tout de suite au fondu */
+let sortie=null;
 function onLeft(e){
   if(DESC.on){clicFoule(e);return}
   if(skipFn){skipFn();return}
+  if(busy&&sortie&&P.walk&&performance.now()-sortie.t<600){const h=hitSpot(...toScene(e));if(h&&h.id===sortie.id){sortie=null;P.tx=P.x;P.ty=P.y}return}
   if(busy||mode!=='play')return;
   checkEl.style.display='none';
   const [px,py]=toScene(e);const h=hitSpot(px,py);
   if(!h){walkTo(px,py);return}
+  sortie=h.exit&&h.id!=='sieges'&&!pending?{id:h.id,t:performance.now()}:null;
   const wt=(pending&&h.wWith)?h.wWith:h.w;run(async()=>{await walkTo(...wt);await act(h)});
 }
 const curEl=$('cur');let curItem=null;

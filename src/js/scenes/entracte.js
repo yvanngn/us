@@ -28,7 +28,7 @@ function drawBagarre(){if(!enEntracte())return;const on=!S.f.mouille,b=Math.sin(
 function drawPoings(id,x,y,f,face){ombre(x,y,10);sprite(id+'_q'+f,18,62,38,64,()=>profil(FICHES[id],-1,f),x,y,face<0)}
 /* ---- fin de la pièce ---- */
 async function finPiece(){S.f.acte2=true;await fade(true);S.room='vue';S.f.noir=S.f.spectacle=true;noirK=rideauK=1;roomMusic();save();await fade(false);await laFin()}
-async function laFin(){skipAll=false;noirK=rideauK=1;await waitSkip(1500);await waitSkip(2400);
+async function laFin(){skipAll=false;noirK=rideauK=1;await waitSkip(2000);await seRetourne(2600);await say('yvan',TX('fin2.1',"(Elle a encore tourné la tête...)"));await waitSkip(1600);
   stopMusic();await carton('La fin de la pièce',2200);S.f.spectacle=false;S.f.noir=false;rideauK=0;SFX.bravo();await fade(false);await waitSkip(3200);
   await say('bogdan',TX('fin2.2',"Bravo ! C'était magnifique."));await fade(true);skipAll=false;S.room='regard';regardK=0;P.walk=false;playMusic('nuit');await fade(false);await waitSkip(1600);
   await say('narr',TX('fin2.3',"En sortant, la spectatrice séduisante jette un regard insistant à Yvan."));regardK=1;await waitSkip(1500);await say('narr',TX('fin2.4',"Un sourire se dessine sur ses lèvres."));regardK=2;await waitSkip(1200);await say('narr',TX('fin2.5',"Yvan rougit."));await waitSkip(1200);
